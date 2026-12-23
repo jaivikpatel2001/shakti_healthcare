@@ -24,7 +24,6 @@ const read = (path) => {
 const open = [
   ...["src/config/site.ts", ...readdirSync("src/content").map((file) => `src/content/${file}`)].flatMap(read),
   ...(statSync("public/audio/welcome.mp3").size === STAND_IN_VOICE ? ["Stand-in voice: record public/audio/welcome.mp3"] : []),
-  ...(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? [] : ["WhatsApp number missing: set NEXT_PUBLIC_WHATSAPP_NUMBER here and in Vercel"]),
   ...(readFileSync("src/config/site.ts", "utf8").includes("draft: true") ? ["site.draft is still true, so search engines are blocked"] : []),
 ];
 

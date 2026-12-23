@@ -22,7 +22,7 @@ The website runs in three places. The same code runs in each, and a few settings
 | `NEXT_PUBLIC_LAUNCH_EXPERIENCE` | Empty | Empty | `false` leaves out ribbon and confetti | No |
 | `NEXT_PUBLIC_LAUNCH_PREVIEW` | Empty | Empty | `true` lets anyone open `/launch` on the live website | No |
 | `LAUNCH_OVERRIDE` | Empty | Empty | `open` or `hold`, for emergencies | No |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Empty | Empty | Digits only, with country code | No |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Empty | Empty | Digits only, with country code. Empty: the number of the launch page | No |
 | `NEXT_PUBLIC_GA_ID` | Empty | Empty | Google Analytics ID | No |
 | `GOOGLE_SITE_VERIFICATION` | Empty | Empty | Search Console code | No |
 

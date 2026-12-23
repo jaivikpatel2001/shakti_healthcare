@@ -43,7 +43,7 @@ Open http://localhost:3000. On your own computer every page is open. No settings
 | Welcome voice | Replace `public/audio/welcome.mp3` |
 | Story captions | `src/components/scope/Story.tsx` |
 | Email, phone, address, social links | `src/config/site.ts` |
-| WhatsApp number | `NEXT_PUBLIC_WHATSAPP_NUMBER`, see `.env.example` |
+| WhatsApp number | `phone` in `src/content/launch.ts`, or `NEXT_PUBLIC_WHATSAPP_NUMBER` for another one |
 | Menu | `src/config/navigation.ts` |
 | Colours and type sizes | `src/app/globals.css` |
 | Logo | `src/components/common/Logo.tsx`, then `node scripts/build-icons.mjs` |

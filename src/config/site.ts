@@ -1,3 +1,4 @@
+import { opening } from "../content/launch";
 import { sample } from "../lib/sample";
 import { environment } from "./environment";
 
@@ -16,7 +17,8 @@ export const site = {
   /** Samples that can reach nobody: .example is reserved, and no Indian line starts with zeros. */
   email: sample("enquiries@shaktihealthcare.example"),
   phone: sample("+91 79 0000 1234"),
-  whatsapp: environment.whatsapp,
+  /** The real number from the launch page, unless NEXT_PUBLIC_WHATSAPP_NUMBER names another. */
+  whatsapp: environment.whatsapp || opening.phone.replace(/\D/g, ""),
   address: sample("Plot 24, Sample Industrial Estate, Ahmedabad 380000, Gujarat, India"),
   social: [{ label: "LinkedIn", href: sample("https://www.linkedin.com/") }],
 };
@@ -27,5 +29,4 @@ export const searchable = environment.name === "production" && !site.draft;
 /** Opens a prefilled email. Until the company supplies an address it goes to the sample one, which reaches nobody. */
 export const mailto = (subject: string, body: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-/** Until NEXT_PUBLIC_WHATSAPP_NUMBER is set WhatsApp asks the visitor to pick a contact. */
 export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello ${site.name}, I have a question about `)}`;
