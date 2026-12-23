@@ -1,0 +1,611 @@
+@import "tailwindcss";
+
+/* The page theme only: a dark patch inside a light page (the header over the film) does not count. */
+@custom-variant dark (&:where(html[data-theme="dark"] *));
+/* The hero plays as a film. Off without JavaScript, with reduced motion and with data saver: see layout.tsx. */
+@custom-variant film (&:where(html[data-film] *));
+/* Scroll choreography runs only on wide screens with motion allowed. */
+@custom-variant stage {
+  @media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* White is the default. Warm opens a page, mist is a quieter section, ice is one highlight per page.
+   Deep (navy) is a place, not a background: the hero sky, the molecule viewer and the footer. */
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --warm: #faf9f6;
+  --mist: #f3f6f7;
+  --ice: #e6f0f4;
+  --ink: #0c2843;
+  --muted: #4a5d70;
+  --rule: #d5dce2;
+  --control: #7a889b;
+  --action: #00776c;
+  --action-hover: #005f56;
+  --on-action: #ffffff;
+  --land: #c6d1da;
+  --deep: #0c2843;
+  --deep-rule: #33506c;
+  --field: #00a494;
+  --on-field: #0c2843;
+  --foot: #071726;
+  --logo-ink: #0c2843;
+  --logo-teal: #00a494;
+  --logo-rule: #939eb1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #071726;
+  --warm: #0a1c2d;
+  --mist: #0c2235;
+  --ice: #10304a;
+  --ink: #e9eff3;
+  --muted: #9db0c1;
+  --rule: #213a50;
+  --control: #5b7086;
+  --action: #3cc9b9;
+  --action-hover: #6fdccf;
+  --on-action: #071726;
+  --land: #2a4763;
+  --deep: #0f3050;
+  --deep-rule: #37587a;
+  --field: #0a4f4b;
+  --on-field: #e9eff3;
+  --foot: #040e18;
+  --logo-ink: #ffffff;
+  --logo-teal: #ffffff;
+  --logo-rule: #ffffff;
+}
+
+:root {
+  --header: 5rem;
+  --hero-top: calc(var(--header) + clamp(1.25rem, 5svh, 3rem));
+  --gutter: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  /* Space the bar at the bottom of a phone takes: its height and the gap under it. */
+  --bar: 0px;
+  --cut: clamp(3.5rem, 11vw, 10rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 63.99rem) {
+  :root {
+    --bar: 4.75rem;
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 30rem) {
+  :root {
+    --bar: 3.75rem;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-warm: var(--warm);
+  --color-mist: var(--mist);
+  --color-ice: var(--ice);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-land: var(--land);
+  --color-deep: var(--deep);
+  --color-deep-rule: var(--deep-rule);
+  --color-on-deep: #ffffff;
+  --color-deep-muted: #b3c2d0;
+  --color-deep-action: #3cc9b9;
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-foot: var(--foot);
+  --color-brand-teal: #00a494;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --ease-out: var(--ease);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [id] {
+    scroll-margin-top: 4rem;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Teal focus rings disappear on navy and teal grounds. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: currentColor;
+  }
+  ::selection {
+    background: #00a494;
+    color: #0c2843;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 90rem);
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 10rem);
+  }
+  .display {
+    font-size: clamp(2rem, 0.8rem + 6.6vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 620;
+    font-stretch: 108%;
+  }
+  .opening {
+    font-size: clamp(2rem, min(0.8rem + 5vw, 10svh), 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 620;
+    font-stretch: 108%;
+  }
+  .title {
+    font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    font-stretch: 106%;
+  }
+  .statement {
+    font-size: clamp(1.625rem, 1rem + 2.3vw, 3.25rem);
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+  }
+  .subhead {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.4375rem);
+    line-height: 1.45;
+  }
+  /* Picture shapes: the subject decides, see docs/design-system.md. No class means a sharp rectangle, for rooms and machines. */
+  /* The quarter-round cut on the logo's S, P and C. One element per page, normally the call to action. */
+  .cut {
+    border-bottom-right-radius: var(--cut);
+  }
+  /* Products and containers: a vessel that fills from the bottom. */
+  .vessel {
+    border-radius: 0 0 clamp(2rem, 4vw, 4rem) clamp(2rem, 4vw, 4rem);
+  }
+  .vessel img {
+    clip-path: inset(0);
+  }
+  /* What a microscope shows. */
+  .lens {
+    border-radius: 50%;
+  }
+  /* Water: the top edge is one calm wave. */
+  .waterline {
+    --wave: clamp(1.5rem, 4vw, 4rem);
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C150 4 300 4 450 26S760 62 910 40 1110 14 1200 24V60H0Z'/%3E%3C/svg%3E")
+        top / 100% var(--wave) no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 1px) no-repeat;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.375rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms,
+      translate 250ms var(--ease),
+      transform 100ms;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .btn-primary:hover {
+    background: var(--action-hover);
+  }
+  .btn-line {
+    border-color: var(--control);
+  }
+  .btn-line:hover {
+    border-color: var(--ink);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-thickness 200ms;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Hero headline: CSS only, so the largest text never waits for JavaScript. */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .line > span {
+    display: block;
+    animation: rise 1000ms var(--ease) both;
+  }
+  .line:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+  /* Clears a space for text on the pale crystal scenes. Same colour as the crystal face the film ends on. */
+  .scrim {
+    background: linear-gradient(to bottom, #dbe4ea 34%, rgb(219 228 234 / 0) 62%);
+  }
+  @media (min-width: 40rem) and (min-aspect-ratio: 1/1) {
+    .scrim {
+      background: linear-gradient(to right, #dbe4ea 46%, rgb(219 228 234 / 0) 84%);
+    }
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .scrim {
+      background: linear-gradient(to right, #dbe4ea 26%, rgb(219 228 234 / 0) 68%);
+    }
+  }
+  /* A phone held sideways has no empty sky for the headline, so the range fades out behind it. */
+  @media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+    .opening-veil {
+      isolation: isolate;
+    }
+    .opening-veil::before {
+      position: absolute;
+      inset: 0 calc(-1 * var(--gutter)) auto;
+      z-index: -1;
+      height: 100lvh;
+      background: linear-gradient(to right, #0c2843 48%, rgb(12 40 67 / 0) 86%);
+      content: "";
+    }
+  }
+
+  /* The pointer, see Cursor.tsx. White with a navy outline, so it shows on every ground. */
+  html[data-pointer="drawn"],
+  html[data-pointer="drawn"] * {
+    cursor: none !important;
+  }
+  .cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+  .cursor[data-shown]:not([data-state="own"]) {
+    opacity: 1;
+  }
+  .cursor > div {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .cursor span {
+    position: absolute;
+    border: 1px solid #0c2843;
+    background: #fff;
+    color: #0c2843;
+    transition:
+      transform 220ms var(--ease),
+      opacity 160ms;
+  }
+  .cursor-dot {
+    inset: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-color: #fff !important;
+    border-radius: 50%;
+    background: #0c2843 !important;
+  }
+  .cursor-capsule {
+    top: 5px;
+    left: 7px;
+    width: 10px;
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(#00a494 50%, #fff 50%) !important;
+    transform: rotate(-35deg);
+  }
+  .cursor-ring {
+    inset: -20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: none !important;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7);
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .cursor-tag {
+    top: -14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 28px;
+    padding-inline: 0.7rem;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.5);
+    transform-origin: 0 50%;
+  }
+  .cursor-tag svg {
+    width: 14px;
+    height: 14px;
+  }
+  .cursor[data-side="left"] .cursor-tag {
+    right: 14px;
+    left: auto;
+    transform-origin: 100% 50%;
+  }
+  .cursor[data-state="link"] .cursor-capsule {
+    transform: rotate(-35deg) scale(1.3);
+  }
+  .cursor:is([data-state="ring"], [data-state="explore"], [data-state="view"], [data-state="rotate"], [data-state="drag"], [data-state="out"]) .cursor-capsule {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.4);
+  }
+  .cursor[data-state="ring"] .cursor-ring,
+  .cursor:not([data-held]) :is(
+      [data-state="explore"] [data-tag="explore"],
+      [data-state="view"] [data-tag="view"],
+      [data-state="rotate"] [data-tag="rotate"],
+      [data-state="drag"] [data-tag="drag"],
+      [data-state="out"] [data-tag="out"]
+    ) {
+    opacity: 1;
+    transform: none;
+  }
+  .cursor[data-state="off"] .cursor-capsule {
+    background: linear-gradient(transparent calc(50% - 1px), #0c2843 0 calc(50% + 1px), transparent 0) !important;
+  }
+
+  /* The phone bar. Blur and shadow are allowed here only, because pages scroll behind it. */
+  .bottom-bar {
+    height: calc(var(--bar) - 0.75rem);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    box-shadow: 0 8px 28px rgb(12 40 67 / 0.16);
+    backdrop-filter: blur(16px);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .bottom-bar {
+      background: var(--paper);
+      backdrop-filter: none;
+    }
+  }
+  @media (max-height: 30rem) {
+    .bottom-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  /* The on-screen keyboard is open while a text field has focus. */
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus) :is(.bottom-bar, .chat) {
+    visibility: hidden;
+  }
+  /* On a phone the round WhatsApp button would cover the contact form. That page has its own WhatsApp link. */
+  @media (width < 64rem) {
+    html:has([data-enquiry]:not([style*="none"])) .chat {
+      display: none !important;
+    }
+  }
+  .capsule-halves {
+    animation: close-up 280ms var(--ease);
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 40rem;
+    max-height: none;
+    margin: auto auto 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 20px 20px 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    translate: 0 100%;
+    transition:
+      translate 240ms var(--ease),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .sheet[open] {
+    translate: 0 0;
+    transition-duration: 360ms;
+  }
+  .sheet::backdrop {
+    background: rgb(7 23 38 / 0.5);
+    opacity: 0;
+    transition:
+      opacity 240ms,
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .sheet[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .sheet[open] {
+      translate: 0 100%;
+    }
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .sheet summary,
+  .on-dark summary {
+    list-style: none;
+  }
+  .sheet summary::-webkit-details-marker {
+    display: none;
+  }
+  .sheet details {
+    interpolate-size: allow-keywords;
+  }
+  .sheet details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 240ms var(--ease),
+      content-visibility 240ms allow-discrete;
+  }
+  .sheet details[open]::details-content {
+    height: auto;
+  }
+
+  /* The 404 and offline pages keep only the logo, the voice button and the theme switch. Next hides earlier pages with inline styles, so skip those. */
+  html:has([data-lost]:not([style*="none"])) :is(header nav, header .btn, header [aria-label="Open menu"], .bottom-bar, .chat, .consent) {
+    display: none !important;
+  }
+
+  /* Lottie files keep their own colours; here every one is drawn in the site's. */
+  .loop path[stroke] {
+    stroke: currentColor;
+  }
+  .loop path[fill] {
+    fill: currentColor;
+  }
+  .preloader {
+    display: none;
+  }
+  /* The delayed animation is the 3 second limit. */
+  [data-loading] .preloader {
+    display: block;
+    animation: lift 1ms 3s forwards;
+  }
+  [data-loading="done"] .preloader {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 450ms var(--ease);
+  }
+  /* On the homepage the white screen settles like powder. Its top edge is the outline of the range behind it. */
+  [data-loading="done"]:has(#sky) .preloader {
+    opacity: 1;
+  }
+  [data-loading="done"] .preloader-powder {
+    transform: translateY(100%);
+    transition: transform 950ms cubic-bezier(0.55, 0, 0.25, 1);
+  }
+  [data-loading="done"] .preloader-mark {
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+
+  .map-land {
+    background: var(--land);
+    mask: url("/images/world.svg") center / 100% 100% no-repeat;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes lift {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes close-up {
+  from {
+    gap: 6px;
+  }
+}
+@keyframes fill {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vessel img {
+    animation: fill 1400ms 150ms var(--ease) both;
+  }
+  /* Photographs settle into their frame as they scroll in. No JavaScript; older browsers just show the photo. */
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .vessel .settle {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
