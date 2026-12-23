@@ -14,8 +14,8 @@ export const pageVisibility = {
 
   manufacturing: false,
   infrastructure: false,
-  products: false, // the list and every product
-  productCatalogue: false, // the catalogue you can turn the pages of, and its PDF
+  products: true, // the list and every product
+  productCatalogue: true, // the catalogue you can turn the pages of, and its PDF
   quality: false,
   compliance: false,
   development: false,

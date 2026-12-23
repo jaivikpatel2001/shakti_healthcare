@@ -10,7 +10,7 @@
 
 Host: Vercel, project `shakti-healthcare`. Code: GitHub, `jaivikpatel2001/shakti_healthcare`. Each Shakti website has its own project, settings and domain; neither can change the other.
 
-**State on 23 December 2026:** Both branches are deployed. `main` shows only the launch page, without a countdown until a date is set. On staging the homepage is open and the other pages say "coming soon". Everyone with the address can open staging, without a login; search engines are told to stay out.
+**State on 23 December 2026:** Both branches are deployed. `main` shows only the launch page, without a countdown until a date is set. On staging the homepage, the products and the product catalogue are open, and the other pages say "coming soon". Everyone with the address can open staging, without a login; search engines are told to stay out.
 
 ## How it updates
 

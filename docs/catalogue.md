@@ -23,7 +23,7 @@ The script needs Chrome or Edge on the computer. It stops with an error if a pag
 
 ## Open it to visitors
 
-Set `productCatalogue: true` in `src/config/page-visibility.ts` and push. Until then the page says "coming soon" and the address of the PDF answers 404. The repository on GitHub is public, so this is not a lock.
+It is open on staging since 23 December 2026. The switch is `productCatalogue` in `src/config/page-visibility.ts`. With `false` the page says "coming soon" and the address of the PDF answers 404. The repository on GitHub is public, so this is not a lock.
 
 ## How it works
 
