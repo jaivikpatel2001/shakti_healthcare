@@ -1,0 +1,264 @@
+/*
+ * One canvas draws the numbers and the crystals, over the whole page. What shows of it is cut out: first the slide, then the round
+ * glass. Both shapes are set here, --b and --h for the slide, --x, --y and --d for the middle and the width of the glass.
+ */
+.scene {
+  --b: calc(env(safe-area-inset-bottom) + clamp(1.25rem, 5svh, 3.5rem));
+  --h: 25rem;
+  --x: 50%;
+  --y: 54%;
+  --d: min(50svh, 74vw);
+  --move: 1.3s var(--ease);
+  position: relative;
+  isolation: isolate;
+  min-height: max(100svh, 43rem);
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+}
+.scene[data-stage="live"] {
+  --y: 34%;
+  --d: min(40svh, 72vw);
+}
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  .scene {
+    --h: clamp(13rem, 43svh, 26rem);
+    min-height: max(100svh, 22rem);
+  }
+}
+@media (min-width: 64rem) {
+  .scene[data-stage="live"] {
+    --x: calc(100% - var(--edge) - var(--d) * 0.62);
+    --y: 52%;
+    --d: min(66svh, 38vw);
+  }
+}
+
+.scope,
+.air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scope {
+  background: #020c0d;
+  clip-path: inset(
+    calc(var(--y) - var(--d) / 2) calc(100% - var(--x) - var(--d) / 2) calc(100% - var(--y) - var(--d) / 2) calc(var(--x) - var(--d) / 2) round
+      calc(var(--d) / 2)
+  );
+  transition: clip-path var(--move);
+}
+.scene[data-stage="count"] .scope {
+  clip-path: inset(calc(100% - var(--b) - var(--h)) var(--edge) var(--b) var(--edge) round 0.75rem);
+}
+
+/* The bolted ring. Its drawing is 380 wide with a hole of 300. */
+.glass {
+  position: absolute;
+  left: calc(var(--x) - var(--d) / 2);
+  top: calc(var(--y) - var(--d) / 2);
+  width: var(--d);
+  height: var(--d);
+  transition:
+    left var(--move),
+    top var(--move),
+    width var(--move),
+    height var(--move);
+}
+/* Without WebGL a picture of the crystals fills the window at the end. */
+.scene[data-stage="live"] .glass[data-still] {
+  border-radius: 50%;
+  background: url("/images/scope/crossed.webp") center / cover;
+}
+.glass svg {
+  position: absolute;
+  inset: -13.333%;
+  transition:
+    opacity 500ms 700ms,
+    rotate 1.4s 500ms var(--ease),
+    scale 1.4s 500ms var(--ease);
+}
+.scene[data-stage="count"] .glass svg {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 1.25;
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: calc(env(safe-area-inset-top) + 1.25rem);
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.sound:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.words {
+  padding-top: clamp(0.75rem, 6svh, 4.5rem);
+}
+@media (max-height: 30rem) {
+  .words h1 {
+    max-width: none;
+    font-size: 1.75rem;
+  }
+}
+
+/* The slide: a frosted end to write on, and the glass with the crystals. */
+.slide {
+  position: absolute;
+  inset: auto var(--edge) var(--b);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: var(--h);
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    0 1.5rem 2.5rem -1.25rem rgb(16 38 58 / 0.45);
+  color: #fff;
+  transition: opacity 260ms;
+}
+.scene:not([data-stage="count"]) .slide {
+  opacity: 0;
+}
+.label {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(120deg, #e6edf0, #f6f9fa 45%, #dde6ea);
+  color: #10263a;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.label span {
+  display: block;
+  font-weight: 400;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.cell {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  padding: 0.5rem 0.25rem 0.875rem;
+  text-align: center;
+}
+.figure,
+.plain {
+  min-height: 0;
+}
+.figure {
+  color: transparent;
+}
+.plain {
+  align-content: center;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.cells[data-undated] {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  .slide {
+    grid-template-rows: none;
+    grid-template-columns: clamp(9rem, 17%, 15rem) 1fr;
+  }
+  .label {
+    align-content: end;
+    padding: 1.5rem;
+  }
+  .cells {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 1.5rem;
+  }
+  .cell {
+    padding-block: 5% 7%;
+    font-size: 1.125rem;
+  }
+}
+
+.moment {
+  position: absolute;
+  inset: clamp(5.5rem, 13svh, 9rem) 0 auto;
+  text-align: center;
+  animation: appear 900ms 500ms var(--ease) backwards;
+}
+.air {
+  z-index: 1;
+  pointer-events: none;
+}
+.cut {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 6svh);
+  left: 50%;
+  z-index: 2;
+  translate: -50%;
+  animation: appear 600ms var(--ease);
+}
+.live {
+  position: absolute;
+  inset: auto 0 calc(env(safe-area-inset-bottom) + clamp(1.5rem, 6svh, 4rem));
+  animation: appear 1s 700ms var(--ease) backwards;
+}
+.live h1 {
+  font-family: var(--font-plate);
+  font-size: clamp(2.75rem, min(1rem + 6.4vw, 17svh), 8.25rem);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+@media (min-width: 64rem) {
+  .live {
+    top: 52%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+  .live h1 {
+    max-width: 8ch;
+  }
+}
+@keyframes appear {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+}
+
+/* Into the website: everything turns the white of its preloader. */
+.scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease-in;
+  content: "";
+}
+.scene[data-leaving]::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

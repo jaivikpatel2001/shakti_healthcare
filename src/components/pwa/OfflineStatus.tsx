@@ -43,18 +43,12 @@ export function OfflineStatus() {
 
   return (
     <>
-      {/* Two atoms with an open gap. The bond closes when the connection returns. */}
-      <svg viewBox="0 0 220 60" className="h-14 w-auto" aria-hidden>
-        <g className="transition-transform duration-700 ease-out" style={{ transform: online ? "translateX(22px)" : "none" }}>
-          <path d="M30 30H88" stroke="var(--control)" strokeWidth="7" />
-          <circle cx="30" cy="30" r="22" className="fill-ink" />
-        </g>
-        <g className="transition-transform duration-700 ease-out" style={{ transform: online ? "translateX(-22px)" : "none" }}>
-          <path d="M132 30H190" stroke="var(--control)" strokeWidth="7" />
-          <circle cx="190" cy="30" r="22" className="fill-brand-teal" />
-        </g>
+      {/* A pipe with an open gap. It closes when the connection returns. */}
+      <svg viewBox="0 0 220 40" className="h-12 w-auto" aria-hidden>
+        <path d="M0 20H85M85 4V36" stroke="var(--ink)" strokeWidth="12" className="transition-transform duration-700" style={{ transform: online ? "translateX(19px)" : "none" }} />
+        <path d="M135 20H220M135 4V36" stroke="var(--pipe)" strokeWidth="12" className="transition-transform duration-700" style={{ transform: online ? "translateX(-19px)" : "none" }} />
       </svg>
-      <h1 className="title mt-10">{online ? "You are connected again." : "You are offline."}</h1>
+      <h1 className="display mt-10">{online ? "You are connected again." : "You are offline."}</h1>
       <p role="status" className="lead mt-4 max-w-md text-muted">
         {online ? "The page you wanted can be opened now." : "This page has not been saved on your device."}
       </p>
@@ -85,7 +79,7 @@ export function OfflineStatus() {
           <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link mt-3 inline-block py-2.5 tabular-nums">
             {site.phone}
           </a>
-          {site.draft && <p className="text-[0.9375rem] text-muted">A sample number, to be replaced.</p>}
+          {site.draft && <p className="small text-muted">A sample number, to be replaced.</p>}
         </div>
       </div>
     </>

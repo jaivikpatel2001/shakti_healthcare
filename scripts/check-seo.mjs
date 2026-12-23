@@ -1,10 +1,33 @@
 // Checks every page in the sitemap of a running site: status, title, description, canonical address, one main heading and
 // readable structured data. Then checks that pages linked from the homepage but missing from the sitemap show only "coming soon",
 // and that unknown addresses answer 404. Run: npm run check:seo -- http://localhost:3000
+// Before the opening it checks something else: that no address shows anything but the launch page.
+import { readdirSync } from "node:fs";
+
 const base = process.argv[2] ?? "http://localhost:3000";
 const problems = [];
 const seen = new Map();
 const types = {};
+
+const clock = await (await fetch(`${base}/launch/clock`)).json();
+if (!clock.open) {
+  const front = await fetch(base);
+  const html = await front.text();
+  if (front.status !== 200 || !html.includes('role="status"')) problems.push("/: does not show the launch page");
+  if (!/<meta name="robots" content="noindex/.test(html) || !front.headers.get("x-robots-tag")?.includes("noindex")) problems.push("/: not hidden from search engines");
+  if (/mailto:|tel:|wa\.me|SAMPLE/.test(html)) problems.push("/: shows contact details or samples");
+  const folders = readdirSync("src/app/(site)", { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  const closed = [...folders.map(({ name }) => `/${name}`), "/products/x", "/insights/x", "/products.rsc", "/sitemap.xml", "/nope"];
+  for (const path of closed)
+    for (const headers of [{}, { RSC: "1" }, { RSC: "1", "Next-Router-Prefetch": "1" }]) {
+      const { status, headers: got } = await fetch(base + path, { headers, redirect: "manual" });
+      if (status !== 307 || new URL(got.get("location"), base).pathname !== "/") problems.push(`${path}: answers ${status} instead of leading to the launch page`);
+    }
+  console.log(`The website is closed. ${closed.length} addresses checked.`);
+  if (problems.length) console.error([...new Set(problems)].map((line) => `- ${line}`).join("\n"));
+  else console.log("No problems found.");
+  process.exit(problems.length ? 1 : 0);
+}
 
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 const paths = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => new URL(url).pathname);
@@ -54,7 +77,7 @@ await Promise.all(
   }),
 );
 
-for (const path of ["/products/nope", "/products/apis/nope", "/products/excipients/paracetamol", "/insights/nope", "/nope"]) {
+for (const path of ["/products/nope", "/products/aspirin/nope", "/nope"]) {
   const { status } = await fetch(base + path);
   if (status !== 404) problems.push(`${path}: answers ${status} instead of 404`);
 }

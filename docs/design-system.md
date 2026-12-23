@@ -1,131 +1,104 @@
 # Design system
 
-Source of truth: `src/app/globals.css`.
+## The idea
 
-## Idea
+**Through the glass.** One round view runs through the whole website: slide, eyepiece, sight glass, sieve, drum. How it came about: [design direction](design-direction.md).
 
-The logo exists in three colourways: white, navy and teal. Those are the page's three tones. The quarter-round cut on the logo's letters is the only decorative shape. The logo's ribbon draws itself in the manufacturing chapter, and the hero's molecules gather into the logo at the end of the film. Version 2 adds one idea: scale. Powder looks like mountains, then crystals, then molecules.
+The second shape is **the bend**, from the S in the logo: photographs and cards have straight sides and one large round corner.
 
-## Colour
-
-Contrast is measured against the background each colour sits on. AA needs 4.5 for text and 3 for controls.
-
-| Token | Light | Dark | Role |
-| --- | --- | --- | --- |
-| `paper` | #FFFFFF | #071726 | Page background |
-| `warm` | #FAF9F6 | #0A1C2D | Preloader, page openings, 404, offline page |
-| `mist` | #F3F6F7 | #0C2235 | A quieter section between two white ones |
-| `ice` | #E6F0F4 | #10304A | One highlight per page |
-| `ink` | #0C2843 (15.0) | #E9EFF3 (15.6) | Text |
-| `muted` | #4A5D70 (6.8) | #9DB0C1 (8.1) | Secondary text |
-| `rule` | #D5DCE2 | #213A50 | Dividers |
-| `control` | #7A889B (3.6) | #5B7086 (3.5) | Input and button borders |
-| `action` | #00776C (5.5) | #3CC9B9 (8.8) | Buttons, links, selected state |
-| `deep` | #0C2843 | #0F3050 | The molecule section only |
-| `field` | #00A494 | #0A4F4B | Teal section |
-| `foot` | #071726 | #040E18 | Footer |
-| `brand-teal` | #00A494 | #00A494 | Logo teal, for graphics |
-
-**Never use logo teal (#00A494) for text on white.** It measures 3.1. Use `action`.
-
-## Type
-
-Archivo, a variable font with weight and width axes, for everything. Headlines are slightly expanded with tight tracking.
-
-| Class | Size | Use |
-| --- | --- | --- |
-| `display` | 32 to 108px | Hero, sustainability, final call to action |
-| `title` | 34 to 68px | Section headings |
-| `statement` | 26 to 52px | Introduction |
-| `subhead` | 20 to 24px | Item headings |
-| `lead` | 18 to 23px | Opening paragraphs |
-| body | 17px | Everything else |
+One thing is meant to be remembered: falling into the powder and coming out at a sealed drum. Everything around it stays quiet.
 
 ## Layout
 
-- `wrap`: centred column, 1440px at most, with a 20 to 64px gutter.
-- `section`: 72 to 160px of vertical space.
-- 12 columns from 1024px. One column on phones.
-- Breakpoints: 640, 768, 1024, 1280, 1536. The full menu appears from 1280.
+- **The site is white, like a laboratory.** Teal is an accent for pipes, buttons and links. Dark green is for the footer only.
+- The header is see-through at the top of a page and turns into a white bar when the page moves. So every page must start with something light, normally `PageHead`.
+- The homepage opens with the live slide. Inner pages open with a pale grey band and a picture that hangs from the menu bar on the right, then a row of links to the sections of that page. Only Manufacturing has the bolted window (`glass` on `PageHead`).
+- Content sits in `.wrap`: centred, 1400px wide at most (`--content` in `globals.css`), with `--gutter` at both sides. Every section uses it, so left edges always line up. Text starts at the left and stops at a comfortable line length.
+- The story, the plant walk and the half-page photographs run to the edge of the screen.
+- Sections alternate between white and pale grey (`bg-panel`). `Closing` turns white by itself after a grey section.
+- Numbers appear only where the order is real: process steps, plant areas, gates, safety layers.
 
-## Shape
+## The bend
 
-- 4px corners on buttons and inputs. No pills, gradients or glass effects.
-- Blur and shadow are allowed on the phone navigation bar, and nowhere else.
-- Pictures: the subject decides, see below. `cut`, the logo's curve, belongs to one element per page, normally the call to action.
-
-## A lighter identity
-
-White is the default. Navy is a place, not a background for ordinary sections: the night sky over the powder range, the inside of the molecule viewer, and the footer.
-
-Measured contrast in the light theme. The accessibility minimum for text is 4.5.
-
-| Text | On `warm` | On `mist` | On `ice` |
-| --- | --- | --- | --- |
-| Main text | 14.2 | 13.8 | 13.0 |
-| Quiet text | 6.5 | 6.3 | 5.9 |
-| Links and buttons | 5.2 | 5.0 | 4.7 |
-
-In the dark theme every pair is 6.1 or higher. One limit: no form fields on dark `ice`, where the field border reaches 2.7 and needs 3.
-
-`warm` is almost neutral on purpose. A stronger cream makes white powder look impure beside it.
-
-The header uses dark text on light pages and is see-through only over the hero film.
-
-## Picture shapes: the subject decides
-
-Each subject has its own shape, so a visitor can read what kind of picture it is before looking closely.
-
-| Shape | For | Why |
-| --- | --- | --- |
-| Full width | Landscapes, the plant outside | Scale needs room |
-| Off one edge of the screen | Loose material | Powder has no natural edge |
-| Sharp rectangle | Rooms, machines, laboratories | Engineered things have corners |
-| Circle | Microscope views | It is what an eyepiece shows |
-| Filling level | Products and containers | The picture rises from the bottom, like a vessel being filled |
-| Split | Two states of one thing | Comparing is the message |
-| Layered | A place with a detail over it | Context first, then evidence |
-| Water line | Sustainability, once | The edge is a calm wave |
-| Mixed sizes | Articles | One leads, the others follow |
-| Logo curve | One element per page, normally the call to action | Keeps the brand shape special |
-
-Not used: photographs tilted in 3D and free-form blobs. Neither says anything about the subject, and tilting distorts equipment that buyers want to inspect.
-
-### Where each goes
-
-| Homepage section | Shape |
+| Where | How |
 | --- | --- |
-| Hero | Full width film |
-| Introduction | Off the right edge |
-| Products | Filling level |
-| Molecule | Live 3D, no frame |
-| Manufacturing | Sharp and wide, stages slide sideways |
-| Company figures | Full width, day or night by theme |
-| Quality | Chart and plain form, no picture |
-| R&D | Circle over a sharp bench picture |
-| Sustainability | Teal field with a ripple |
-| Presence | Map with no frame |
-| Insights | Mixed sizes |
-| Final call to action | Logo curve |
+| Large photographs | One corner with `rounded-tr-(--bend)` or another side |
+| Cards, forms, panels | `.card`: tinted, bottom right corner rounded |
 
-| Page | Opening | Inside |
+One bend per object. Never round all four corners, and never use a bend so large that it cuts into text.
+
+## Colour
+
+| Name | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `floor` | #FFFFFF | #07181B | Page |
+| `panel` | #F2F5F7 | #0F262A | Pale grey bands, cards, the bodies of the machines |
+| `steel` | #D6DEE3 | #25424A | Thin lines |
+| `ink` | #10263A | #E9F2F0 | Text and machine outlines. The logo's navy |
+| `muted` | #4A5D69 | #A3B9BA | Second text |
+| `action` | #0A6F66 | #3FCFBE | Buttons, links, current page |
+| `pipe` | #12A090 | #1FB5A4 | Pipes and drawings. The logo's teal is too light for text |
+| `deep` | #06373A | #06373A | Footer, nowhere else |
+
+Put `on-deep` next to `bg-deep`. It switches every colour name to its value for dark ground, so a component needs no second version.
+
+The view through the microscope stays black. Between crossed filters it is black in real life too, and it is what makes the crystals glow on a white page.
+
+## Type
+
+| Family | Role |
+| --- | --- |
+| **Red Hat Display** | Headings. Round and even in weight, like the letters of the logo |
+| **Red Hat Text** | Everything that is read |
+
+`opening` for the homepage headline, `display` for page titles, `title` for sections, `statement`, `subhead`, `lead`, body and `small`. No all-capitals labels above headings, and no single coloured word inside a heading.
+
+## Colour under the microscope
+
+Crystal colours are never picked by hand. `src/components/scope/colours.ts` calculates them from thickness and direction. They appear only inside a round view or a picture of one, never as a background, a gradient or a button.
+
+## Objects
+
+| Object | Used for | Component |
 | --- | --- | --- |
-| About | Off the edge | Full width |
-| Products | None, search comes first | Filling level per category |
-| Category and product | Filling level | Formula drawing |
-| Manufacturing | Sharp and wide | Sharp stages |
-| Facilities | Full width | Layered |
-| Quality | Split: sample and document | Sharp |
-| R&D | Circle | Layered |
-| Sustainability | Water line | Sharp |
-| Careers | Layered | None |
-| Insights | Mixed sizes | Sharp, full width |
-| Contact | None | Map with no frame |
+| Slide story | Opening and seven steps on the homepage | `Story` |
+| Microscope | One material, with controls to turn the filter and move closer | `Microscope` |
+| Station | One of the seven machines, with its round window | `Station` |
+| Plant walk | Four rooms, each opening through the window | `Walk` |
+| X-ray test | Two drums, one wrong | `Diffraction` |
+| Stickers, status list | Quarantine, under test, approved, rejected | `Stickers`, `StatusList` |
+| Drum label | A product in a list, with its crystals | `DrumLabel` |
+| Material index | Product names with a lens | `MaterialIndex` |
+| Figures, nameplate | The plant's own numbers | `Figures`, `Nameplate` |
+| Scale drawing | Three vessels at one scale | `ScaleDrawing` |
 
-## Pointer
+Do not add a new object where one of these fits.
 
-A drawn capsule on devices with a mouse, with a switch in the footer to turn it off. See [interaction-guidelines.md](interaction-guidelines.md).
+## Movement
 
-## Avoid
+- **Scroll moves the camera, never the page away from the visitor.** Nothing jumps, nothing locks, and the scroll bar always tells the truth.
+- One large scene per page at most. Inner pages have smaller ones: a filling pipe, stickers that land, figures that count.
+- Every scene has a resting picture. It is complete before, during and after the movement.
+- Soft scrolling is Lenis, only with `data-film`. **No `scroll-behavior: smooth`**: with it, browsers ignore the anchor in a link such as `/compliance#audit` when the page is opened directly.
+- With reduced motion, data saver or no WebGL everything stands still and nothing is missing.
 
-All-caps labels above headings, section numbers, scroll hints, decorative dots, rows of identical cards, and long dashes in visible text.
+## Pointer and clicks
+
+| State | Pointer |
+| --- | --- |
+| Normal | A dot, with a ring that follows a little later |
+| Link | The ring closes to a small one |
+| Button | The ring closes around it, and the button leans towards the pointer by a few pixels |
+| `data-cursor="Look closer"` | The word appears in the ring |
+| `data-lens="/picture.webp"` | The ring becomes a lens and shows the picture |
+| Text and form fields | The computer's own pointer, so text can be selected and fields used as always |
+
+A click on empty space grows one of four crystals for a moment. It is drawn on a layer that takes no clicks, and never appears on a link, button, field or selected text. Touch screens get neither. Visitors can switch both off with "Use my own pointer" in the footer.
+
+## Phones
+
+Five items in the bar: Home, Products, Enquire, Quality, Menu. The bar steps aside while the story runs downwards and comes back on the way up. WhatsApp and back to top sit above it.
+
+## Photographs
+
+Real plant, steel and glass, people at work, natural light. No smiling at the camera. Pictures that do not show the company's own plant carry a small "Stand-in HC-07" label until a file with their name is saved in `public/images/photos`. Prompts and sizes: [image prompts](image-prompts.md). Captions stand under the picture.

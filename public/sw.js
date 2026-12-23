@@ -1,4 +1,4 @@
-// Keeps visited pages working without a connection. Rules and reasons: docs/pwa-guidelines.md.
+// Keeps visited pages working without a connection. Rules and reasons: docs/pwa.md.
 // To remove it from every visitor's browser, publish scripts/sw-remove.js in its place.
 const PAGES = "pages";
 const FILES = "files";
@@ -17,7 +17,7 @@ async function keep(name, key, response, limit) {
 /** Saves the offline page with every file it needs, and drops the files of an older release. */
 async function saveOffline() {
   const response = await fetch("/offline", { cache: "no-store" });
-  if (!response.ok) throw new Error("No offline page");
+  if (!response.ok || response.redirected) throw new Error("No offline page"); // Closed: every address leads to the launch page.
   const html = await response.clone().text();
   const files = [...new Set(html.match(/\/_next\/static\/[^"'\\\s)<]+/g))];
   const cache = await caches.open(OFFLINE);
@@ -83,6 +83,5 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || origin !== location.origin || searchParams.has("_rsc") || request.headers.has("rsc")) return;
   if (request.mode === "navigate") event.respondWith(page(event));
   else if (pathname.startsWith("/_next/static/") || /^\/(icons\/|icon|apple-icon|manifest)/.test(pathname)) event.respondWith(storedFirst(event, FILES, 200));
-  // The hero film's frames are about 7 MB, so the browser's own cache has to be enough for them.
-  else if (/^\/(_next\/image|images\/)/.test(pathname) && !pathname.includes("/sequence-")) event.respondWith(storedThenRefreshed(event));
+  else if (/^\/(_next\/image|images\/)/.test(pathname)) event.respondWith(storedThenRefreshed(event));
 });

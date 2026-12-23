@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
     name: site.name,
-    short_name: "Shakti Pharma",
+    short_name: site.name,
     description: site.description,
     start_url: "/?source=app",
     display: "standalone",
@@ -19,8 +19,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Search products", url: "/products" },
-      { name: "Request documents", url: "/quality#documents" },
+      { name: "Products", url: "/products" },
+      { name: "Plan an audit", url: "/compliance#audit" },
       { name: "Contact", url: "/contact" },
     ].filter(({ url }) => isPageEnabled(url)),
   };

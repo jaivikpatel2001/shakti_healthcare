@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { isPageEnabled } from "./pages";
 
-/** The picture shown when a page is shared: the powder range with the logo. */
-export const shareImages = [{ url: "/images/home/share/share-card.jpg", width: 1200, height: 630, alt: `${site.name} logo above a ridge of white powder` }];
+/** The picture shown when a page is shared: the logo over a process line. */
+export const shareImages = [{ url: "/images/share-card.png", width: 1200, height: 630, alt: `${site.name} logo with a process line running under it` }];
 
 /** Search results show about 160 characters, so a longer text ends at its last whole sentence that fits. */
 function fit(text: string) {

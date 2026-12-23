@@ -16,9 +16,8 @@ function due() {
 }
 
 /**
- * The spoken welcome, once each time the site is opened or refreshed. Browsers refuse sound until the visitor
- * clicks or taps, so it tries at once and, when refused, again on each click until it plays.
- * The button plays it again, or stops it.
+ * The spoken welcome, once each time the site is opened or refreshed. Browsers refuse sound until the visitor clicks or taps,
+ * so it tries at once and, when refused, again on each click until it plays. The button plays it again, or stops it.
  */
 export function WelcomeVoice() {
   const audio = useRef<HTMLAudioElement>(null);
@@ -57,22 +56,10 @@ export function WelcomeVoice() {
 
   return (
     <>
-      <button
-        type="button"
-        data-voice
-        onClick={toggle}
-        className="grid size-11 place-items-center rounded hover:bg-mist"
-        aria-label={playing ? "Stop the welcome message" : "Play the welcome message"}
-      >
+      <button type="button" data-voice onClick={toggle} aria-label={playing ? "Stop the welcome message" : "Play the welcome message"} className="grid size-11 place-items-center rounded-full hover:text-action">
         {playing ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
       </button>
-      <audio
-        ref={audio}
-        src="/audio/welcome.mp3"
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
+      <audio ref={audio} src="/audio/welcome.mp3" preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     </>
   );
 }

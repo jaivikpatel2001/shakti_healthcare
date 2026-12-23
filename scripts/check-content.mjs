@@ -1,32 +1,35 @@
-// Launch gate: fails while any placeholder is still waiting for a company fact.
-import { readdirSync, readFileSync } from "node:fs";
+// Launch gate: fails while anything on the site is still made up. See src/lib/sample.ts.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
-const site = readFileSync("src/config/site.ts", "utf8");
+const own = (photo) => ["avif", "webp", "jpg", "png"].some((type) => existsSync(`public/images/photos/${photo}.${type}`));
+/** Size of the computer voice that stands in for the recording. */
+const STAND_IN_VOICE = 68876;
 
-/** Everything in one content file that still waits for a company fact. */
-const read = (file) => {
-  const code = readFileSync(`src/content/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  // Each flag is reported under the closest name, label or title above it.
-  const owner = (index) => [...code.slice(0, index).matchAll(/(?:name|label|title): "([^"]+)"/g)].at(-1)?.[1] ?? "see file";
+const read = (path) => {
+  const name = path.split("/").at(-1);
+  const code = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
+  const line = (index) => `${name}:${code.slice(0, index).split("\n").length}`;
+  const find = (pattern, say) => [...code.matchAll(pattern)].map((m) => `${line(m.index)} ${say(m)}`);
   return [
-    ...[...code.matchAll(/"[^"\n]*(\[[^\]"\n]+\])[^"\n]*"/g)].map((m) => `Text to confirm: ${m[1]}`),
-    ...[...code.matchAll(/sample: true/g)].map((m) => `Sample fact: ${owner(m.index)}`),
-    ...[...code.matchAll(/standIn\("[^"]+", "([^"]+)"/g)].map((m) => `Stand-in photo: ${m[1]}`),
-    ...[...code.matchAll(/draftOnly\("[^"]+", "([^"]+)"/g)].map((m) => `Generated picture, needs a real photo: ${m[1]}`),
-  ].map((line) => `${file}: ${line}`);
+    ...find(/\bsample\((?:"((?:[^"\\]|\\.)*)"|([\d.]+)|\[)/g, ([, text, number]) => `Sample: ${text ?? number ?? "the whole list"}`),
+    ...find(/\["(HC-\d+)", "[^"]+", "([^"]+)"\]/g, ([row, id, shows]) => {
+      const photo = code.slice(0, code.indexOf(row)).match(/(\w+): $/)[1];
+      return own(photo) ? "" : `Stand-in photo ${id}, save the real one as ${photo}.jpg: ${shows}`;
+    }).filter((item) => !item.endsWith(" ")),
+    ...find(/standIn\("[^"]+", "([^"]+)"/g, (m) => `Stand-in photo: ${m[1]}`),
+    ...find(/draftOnly\("[^"]+", "([^"]+)"/g, (m) => `Generated picture, needs a real photo: ${m[1]}`),
+  ];
 };
 
 const open = [
-  ...readdirSync("src/content").flatMap(read),
-  ...[...site.matchAll(/^ {2}(email|phone|address): ""/gm)].map((m) => `Contact detail missing: ${m[1]}`),
-  ...[...site.matchAll(/^ {2}(email|phone): "[^"]*(?:example\.com|00000)[^"]*"/gm)].map((m) => `Sample contact detail: ${m[1]}`),
-  ...[...site.matchAll(/label: "([^"]+)", href: ""/g)].map((m) => `Social link missing: ${m[1]}`),
+  ...["src/config/site.ts", ...readdirSync("src/content").map((file) => `src/content/${file}`)].flatMap(read),
+  ...(statSync("public/audio/welcome.mp3").size === STAND_IN_VOICE ? ["Stand-in voice: record public/audio/welcome.mp3"] : []),
   ...(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? [] : ["WhatsApp number missing: set NEXT_PUBLIC_WHATSAPP_NUMBER here and in Vercel"]),
-  ...(site.includes("draft: true") ? ["site.draft is still true, so search engines are blocked"] : []),
+  ...(readFileSync("src/config/site.ts", "utf8").includes("draft: true") ? ["site.draft is still true, so search engines are blocked"] : []),
 ];
 
 if (open.length) {
-  console.error(open.map((line) => `- ${line}`).join("\n"));
+  console.error(open.map((item) => `- ${item}`).join("\n"));
   console.error(`\n${open.length} items left before launch.`);
   process.exit(1);
 }

@@ -17,7 +17,7 @@ function count(event: MouseEvent) {
   if (link.protocol === "tel:") track("phone_click");
   else if (link.protocol === "mailto:") track("email_click");
   else if (link.hostname === "wa.me") track("whatsapp_click");
-  else if (link.pathname === "/contact" && /quote/i.test(link.textContent)) track("quote_click");
+  else if (link.pathname === "/contact") track("enquiry_click");
 }
 
 function start(id: string) {
@@ -84,9 +84,9 @@ export function Analytics() {
   return (
     <section
       aria-labelledby="analytics-title"
-      className="consent fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+var(--bar)+0.75rem)] z-40 max-w-md rounded border border-control bg-paper p-5 sm:left-6 sm:right-auto lg:bottom-6"
+      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 max-w-md border-2 border-ink bg-panel p-5 sm:left-6 sm:right-auto"
     >
-      <h2 id="analytics-title" className="font-semibold">
+      <h2 id="analytics-title" className="subhead">
         May we count your visit?
       </h2>
       <p className="mt-1.5 text-[0.9375rem] text-muted">

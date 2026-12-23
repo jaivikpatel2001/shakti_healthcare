@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 const Cursor = dynamic(() => import("./Cursor").then((file) => file.Cursor), { ssr: false });
-const ClickEffects = dynamic(() => import("./ClickEffects").then((file) => file.ClickEffects), { ssr: false });
+const ClickCrystals = dynamic(() => import("./ClickCrystals").then((file) => file.ClickCrystals), { ssr: false });
 
 const CHOICE = "own-pointer";
 const read = () => {
@@ -40,7 +40,7 @@ export function Interactions() {
 
   return (
     <>
-      {on.clicks && <ClickEffects />}
+      {on.clicks && <ClickCrystals />}
       {on.pointer && <Cursor />}
     </>
   );
@@ -66,7 +66,7 @@ export function PointerSwitch({ className = "" }: { className?: string }) {
           }
           dispatchEvent(new Event(CHOICE));
         }}
-        className="size-4 accent-brand-teal"
+        className="size-4 accent-pipe"
       />
       Use my own pointer
     </label>

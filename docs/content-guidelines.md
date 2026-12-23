@@ -1,46 +1,36 @@
 # Content guidelines
 
-## The rule that matters most
+## Who is speaking
 
-Never publish a claim the company has not confirmed. That covers certifications, regulatory approvals, capacity, product specifications, customers, export markets and dates.
+**Shakti Healthcare manufactures pharmaceutical raw materials.** That is the whole business. Every page has to be true of a company that makes its own materials.
 
-Draft copy may describe what something is ("Samples from the batch are tested against its specification"). It may not state an achievement ("GMP certified", "exporting to 40 countries") without evidence on file. **The manufacturing and quality descriptions are still drafts and need the company's sign-off.**
-
-## Placeholders
-
-- Text waiting on the company goes in [square brackets].
-- Realistic sample facts carry `sample: true` and the page says "Sample data". Never write samples for certificates, approvals, inspections, customers or awards.
-- **"Stand-in photo"** marks a temporary Unsplash photo that does not show the company. The tag goes when the content file points to your own picture, and all tags go when `site.draft` is false.
-- **Generated pictures** have no tag. Those of a plant, a warehouse, a building or water use `draftOnly` in the content files, because visitors would take them for the real place. `check:content` lists them until a real photo replaces them. Generated pictures of materials may stay.
-- `npm run check:content` lists everything left.
-
-## Voice
-
-Plain, exact and calm. Write for a purchasing or quality manager comparing suppliers.
-
-- Sentence case. Short sentences. British spelling.
-- Say what a button does: "Request a quote", not "Get started". Keep the same label everywhere.
-- Avoid "leading", "world-class", "cutting-edge", "seamless" and "solutions".
-- No long dashes. Use a full stop, comma or colon.
-
-## Needed from the company
-
-| Item | Used in |
+| Say | Never say |
 | --- | --- |
-| Company story, founding year, leadership | Introduction |
-| Years, facilities, categories, markets, capacity | Figures |
-| Confirmation of the five product categories, then a list with CAS numbers and grades | Products |
-| Equipment and process details | Manufacturing |
-| Certificates and licences, with numbers and expiry dates | Quality |
-| Which documents can be supplied | Document request |
-| R&D team, equipment and projects | R&D |
-| Environmental practice | Sustainability |
-| CSR policy, committee, projects and yearly spend | Sustainability, CSR section |
-| Countries supplied, by region | Where we supply |
-| Email, phone, WhatsApp number, address, social links | Footer and all enquiry buttons |
-| Photographs of the plant, laboratory, products and team | Whole page |
-| Privacy policy and terms | Footer |
+| We make, manufacture, produce, release | We trade, source, distribute, resell or stock |
+| Materials we manufacture | Our range, our principals, our partners' products |
+| Send an enquiry, plan an audit | Request a quote, get the best price |
+| The maker, the manufacturer | A supplier, a one-stop shop |
 
-## Photographs
+`npm test` fails if trading words, or the name of another company, appear in the source. Buying our own starting materials may be mentioned only as part of quality control.
 
-The stand-ins are Unsplash images under its free licence and do not show the company. Real photos should be landscape, at least 2400px wide, in natural light, with correct protective clothing. Save them in `public/images` and update the content file of the page.
+## Facts
+
+1. **Samples are for the review only.** Names, numbers, addresses, certificates and the product list were made up on 23 December 2026 so the site can be judged as a whole. The footer says so on every page, and search engines are kept out while `site.draft` is true.
+2. A made-up value stands in `sample("…")`. Write the real one and take `sample()` away. Never add an unmarked guess.
+3. Sample certificates start with SAMPLE, sample email ends in `.example`, and sample telephone numbers start with zeros, so nobody can take them for real or be disturbed by them. A real certificate is named only with its number, authority and date.
+4. General statements about how such a plant works are allowed. They are not claims about our equipment. The page says so where it could be misread.
+5. The product list is a sample. The chemistry of the nine materials was checked against PubChem. The routes are textbook routes.
+
+**Before launch, someone from quality and production should read every page once.** The text describes good practice under ICH Q7. The company has to confirm that it works this way.
+
+## Style
+
+- Short sentences. One idea in each.
+- Name the thing: vessel, drum, label, batch record. Not "solutions" or "excellence".
+- Explain a technical word the first time, in the same sentence.
+- Buttons say what happens: "Prepare email", "Plan an audit".
+- No dashes to join sentences, no exclamation marks.
+
+## What the company needs to send
+
+Send them [the client list](client-details.md), also as a [Word file](client-details.docx) they can type into. `npm run check:content` shows what is still open.

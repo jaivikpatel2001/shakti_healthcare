@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-type Event = "product_search" | "quote_click" | "document_request" | "generate_lead" | "whatsapp_click" | "phone_click" | "email_click";
+type Event = "product_search" | "enquiry_click" | "generate_lead" | "whatsapp_click" | "phone_click" | "email_click";
 
 declare global {
   interface Window {

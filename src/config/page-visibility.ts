@@ -5,34 +5,23 @@
  *   false  its address shows "coming soon", and nothing written on the page is put online
  *
  * To open a page, change its `false` to `true`, save, and push. Nothing else needs to change.
- * A page inside another one needs both: `apis` stays closed until `products` is open as well.
  * On your own computer (npm run dev) every page is always open.
  *
  * This decides what visitors see. It is not a lock: never use it to keep something secret.
  */
 export const pageVisibility = {
-  home: true,
-
-  about: false,
-  careers: false,
-  insights: false, // the list and all its articles
+  home: true, // false closes the whole website: every address then shows the launch page
 
   manufacturing: false,
-  infrastructure: false, // the facilities page, inside manufacturing
-
-  products: false,
-  productCategories: {
-    // each one with all its products
-    apis: false,
-    excipients: false,
-    intermediates: false,
-    solvents: false,
-    enzymes: false,
-  },
-
+  infrastructure: false,
+  products: false, // the list and every product
   quality: false,
-  researchDevelopment: false,
-  sustainability: false,
+  compliance: false,
+  development: false,
+  safetyEnvironment: false,
+  company: false, // about and leadership
+  careers: false,
+  insights: false, // the list and every article
   contact: false,
 
   privacy: false,

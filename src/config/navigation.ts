@@ -1,72 +1,50 @@
-import { categories } from "@/content/catalogue";
 import { isPageEnabled } from "@/lib/pages";
 
 export type NavLink = { label: string; href: string; note?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
-/** A parent with children opens a panel instead of a page, so its own page is always the first child. */
-const items: NavItem[] = [
-  {
-    label: "About",
-    href: "/about",
-    note: "Who we are, who we hire and what we write for buyers.",
-    children: [
-      { label: "The company", href: "/about", note: "Purpose, history and leadership" },
-      { label: "Careers", href: "/careers", note: "Teams and current openings" },
-      { label: "Insights", href: "/insights", note: "Practical reading for buyers" },
-    ],
-  },
+/** Five entries, in the order a buyer checks a manufacturer: how it is made, what, how it is controlled, by whom. */
+export const menu: NavItem[] = [
   {
     label: "Manufacturing",
     href: "/manufacturing",
-    note: "How a batch is made, and the places where it happens.",
     children: [
-      { label: "Process", href: "/manufacturing", note: "The five stages of a batch" },
-      { label: "Facilities", href: "/manufacturing/facilities", note: "Production, laboratories, utilities and storage" },
+      { label: "How a batch is made", href: "/manufacturing", note: "Seven steps from raw material to drum" },
+      { label: "Infrastructure", href: "/infrastructure", note: "Production areas, clean rooms and utilities" },
+      { label: "Development", href: "/development", note: "From the laboratory to a validated process" },
     ],
   },
   {
     label: "Products",
     href: "/products",
-    note: "Raw materials for pharmaceutical manufacturers, in five categories.",
     children: [
-      { label: "All products", href: "/products", note: "Search by name or CAS number" },
-      ...categories.map(({ id, name, text }) => ({ label: name, href: `/products/${id}`, note: text })),
+      { label: "All materials", href: "/products", note: "Search by name, use or CAS number" },
+      { label: "Active ingredients", href: "/products/family/actives", note: "The substance that treats the patient" },
+      { label: "Intermediates", href: "/products/family/intermediates", note: "The step before the active ingredient" },
+      { label: "Mineral salts", href: "/products/family/minerals", note: "Fillers, antacids and mineral sources" },
     ],
   },
   {
     label: "Quality",
     href: "/quality",
-    note: "What sits behind a batch, and the documents you can ask for.",
     children: [
-      { label: "Quality system", href: "/quality", note: "Assurance, control and traceability" },
-      { label: "Request documents", href: "/quality#documents", note: "Build your supplier approval file" },
+      { label: "Quality control and assurance", href: "/quality", note: "Four gates before a batch is released" },
+      { label: "Compliance", href: "/compliance", note: "Certificates, guidelines and documents" },
+      { label: "Plan an audit", href: "/compliance#audit", note: "Choose the areas you want to inspect" },
     ],
   },
-  { label: "R&D", href: "/research" },
   {
-    label: "Sustainability & CSR",
-    href: "/sustainability",
-    note: "What we use, what we send away, and what we give back.",
+    label: "Company",
+    href: "/company",
     children: [
-      { label: "Sustainability", href: "/sustainability", note: "Water, waste, solvent and energy" },
-      { label: "CSR", href: "/sustainability#csr", note: "Skills, health and schooling near our sites" },
+      { label: "About us", href: "/company", note: "Who we are and how we work" },
+      { label: "Safety and environment", href: "/safety-environment", note: "People, process safety and waste" },
+      { label: "Careers", href: "/careers", note: "Openings, teams and how we hire" },
+      { label: "Insights", href: "/insights", note: "How materials are made, explained" },
     ],
   },
   { label: "Contact", href: "/contact" },
 ];
 
-const isClosed = ({ href }: NavLink) => !isPageEnabled(href);
-
-/**
- * Closed pages stay in the menus and lead to "coming soon". A panel says so before the click:
- * once when all of its pages are closed, otherwise beside each closed one.
- */
-export const navigation = items.map((item): NavItem =>
-  item.children?.every(isClosed)
-    ? { ...item, note: `Coming soon. ${item.note}` }
-    : { ...item, children: item.children?.map((child) => (isClosed(child) ? { ...child, note: "Coming soon" } : child)) },
-);
-
-/** A menu item's children without the one that repeats its own page. */
-export const subPages = (item: NavItem) => (item.children ?? []).filter((child) => child.href !== item.href);
+/** Closed pages stay in the menus and lead to "coming soon", so the menus say so before the click. */
+export const isClosed = ({ href }: NavLink) => !isPageEnabled(href);

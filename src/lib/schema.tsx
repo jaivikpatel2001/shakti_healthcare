@@ -1,10 +1,10 @@
 import { site } from "@/config/site";
-import { productPath, type Category, type Product } from "@/content/catalogue";
 import type { Article } from "@/content/insights";
+import { products, type Product } from "@/content/products";
 
 /**
  * Hidden descriptions for search engines. They may only repeat what the page shows.
- * No Product result (Google needs a price, rating or review) and no FAQ result (ended in 2026): docs/seo-implementation.md.
+ * No Product result: Google needs a price, rating or review for one, and this site has none.
  */
 const company = { "@id": `${site.url}/#organization` };
 const website = { "@id": `${site.url}/#website` };
@@ -28,7 +28,6 @@ export const siteSchema = {
         email: site.email,
         telephone: site.phone,
         ...(site.address && { address: site.address }),
-        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone },
         sameAs: site.social.map(({ href }) => href).filter(Boolean),
       }),
     },
@@ -41,46 +40,36 @@ export const crumbsSchema = (steps: { name: string; href?: string }[]) => ({
   itemListElement: steps.map(({ name, href }, i) => ({ "@type": "ListItem", position: i + 1, name, ...(href && { item: site.url + href }) })),
 });
 
-/** The substance itself, not an offer: name, other names and CAS number. */
-const substance = ({ name, alias, cas, text }: Product) => ({
-  "@type": "Thing",
-  name,
-  ...(alias && { alternateName: alias.split(", ") }),
-  identifier: { "@type": "PropertyValue", propertyID: "CAS", value: cas },
-  description: text,
-});
-
-export const productSchema = (product: Product, category: Category) => ({
+/** Describes the substance itself, not an offer: name, other names and CAS number. */
+export const productSchema = ({ id, name, alias, cas, text }: Product) => ({
   "@type": "WebPage",
-  name: product.name,
-  url: site.url + productPath({ ...product, category }),
+  name,
+  url: `${site.url}/products/${id}`,
   isPartOf: website,
-  about: substance(product),
-});
-
-export const categorySchema = (category: Category) => ({
-  "@type": "CollectionPage",
-  name: category.name,
-  description: category.about,
-  url: `${site.url}/products/${category.id}`,
-  isPartOf: website,
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: category.products.map((product, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: product.name,
-      url: site.url + productPath({ ...product, category }),
-    })),
+  about: {
+    "@type": "Thing",
+    name,
+    ...(alias && { alternateName: alias }),
+    identifier: { "@type": "PropertyValue", propertyID: "CAS", value: cas },
+    description: text,
   },
 });
 
-/** Add `author`, `reviewedBy` and the dates here once the articles have real ones. */
-export const articleSchema = ({ id, title, text, image }: Article) => ({
+export const articleSchema = ({ id, title, lead, published }: Article) => ({
   "@type": "Article",
   headline: title,
-  description: text,
-  image: image.src.startsWith("http") ? image.src : site.url + image.src,
-  mainEntityOfPage: `${site.url}/insights/${id}`,
+  description: lead,
+  url: `${site.url}/insights/${id}`,
+  datePublished: published,
+  author: company,
   publisher: company,
+  isPartOf: website,
 });
+
+export const productListSchema = {
+  "@type": "CollectionPage",
+  name: "Products",
+  url: `${site.url}/products`,
+  isPartOf: website,
+  mainEntity: { "@type": "ItemList", itemListElement: products.map(({ id, name }, i) => ({ "@type": "ListItem", position: i + 1, name, url: `${site.url}/products/${id}` })) },
+};

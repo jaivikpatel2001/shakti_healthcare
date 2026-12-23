@@ -1,97 +1,85 @@
 import Link from "next/link";
-import { navigation, subPages } from "@/config/navigation";
+import { menu } from "@/config/navigation";
 import { site } from "@/config/site";
 import { PointerSwitch } from "@/components/interactions/Interactions";
 import { AddToHome } from "@/components/pwa/AddToHome";
 import { AnalyticsChoice } from "./Analytics";
 import { Logo } from "./Logo";
 
-const products = navigation.filter((item) => item.label === "Products").flatMap(subPages);
-const company = navigation.filter((item) => item.label !== "Products").flatMap((item) => [item, ...subPages(item)]);
-const whiteLogo = { "--logo-ink": "#fff", "--logo-teal": "#fff", "--logo-rule": "#fff" } as React.CSSProperties;
+const link = "inline-block py-1.5 text-muted hover:text-ink hover:underline";
+/** Products and Contact have no pages below them, so they join the first column. */
+const [first, ...others] = menu.filter(({ children }) => children);
+const groups = [{ ...first, children: [...first.children!, ...menu.filter(({ children }) => !children)] }, ...others];
 
-const linkClass = "inline-block py-1.5 text-deep-muted transition-colors hover:text-white";
-
-export function Footer() {
-  return (
-    <footer className="on-dark bg-foot pb-[calc(env(safe-area-inset-bottom)+var(--bar))] text-white">
-      <div className="wrap grid gap-x-8 gap-y-12 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-3" style={whiteLogo}>
-          <Logo className="h-12 w-auto" />
-          <p className="mt-6 max-w-xs text-deep-muted">{site.description}</p>
-        </div>
-
-        <nav aria-label="Company" id="pages" className="lg:col-span-4">
-          <h2 className="font-semibold">Company</h2>
-          <ul className="mt-3 columns-2 gap-8">
-            {company.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Products" className="lg:col-span-2">
-          <h2 className="font-semibold">Products</h2>
-          <ul className="mt-3">
-            {products.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="lg:col-span-3">
-          <h2 className="font-semibold">Contact</h2>
-          <address className="mt-3 space-y-3 not-italic text-deep-muted">
-            <p>{site.address || "[Address to confirm]"}</p>
-            <p>{site.phone ? <a href={`tel:${site.phone}`} className={linkClass}>{site.phone}</a> : "[Telephone to confirm]"}</p>
-            <p>{site.email ? <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a> : "[Email to confirm]"}</p>
-          </address>
-          <ul className="mt-5 flex gap-5 text-deep-muted">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                {s.href ? (
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {s.label}
-                  </a>
-                ) : (
-                  `[${s.label}]`
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+export const Footer = () => (
+  <footer className="on-deep bg-deep pb-(--dock) text-white">
+    <div className="wrap grid gap-x-10 gap-y-12 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="sm:col-span-2 lg:col-span-3">
+        <Logo className="h-16 w-auto" />
+        <p className="mt-6 max-w-xs text-muted">{site.description}</p>
       </div>
-
-      <div className="wrap pr-20 md:pr-24">
-        <div className="flex flex-col gap-3 border-t border-deep-rule py-8 text-[0.9375rem] text-deep-muted md:flex-row md:justify-between">
-          <p>© {site.name}. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/privacy" className="link inline-block py-1 hover:text-white">
-              Privacy policy
-            </Link>
-            <Link href="/terms" className="link inline-block py-1 hover:text-white">
-              Terms and conditions
-            </Link>
-            <AnalyticsChoice className="link py-1 hover:text-white" />
-            <PointerSwitch className="hover:text-white" />
+      <nav id="pages" aria-label="Footer" className="needs-network grid grid-cols-2 gap-x-8 gap-y-8 sm:col-span-2 sm:grid-cols-4 lg:col-span-6">
+        {groups.map(({ label, children }) => (
+          <div key={label}>
+            <h2 className="font-semibold">{label}</h2>
+            <ul className="mt-3">
+              {children!.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={link}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-        <AddToHome className="pb-6 text-deep-muted" />
-        {site.draft && (
-          <p className="pb-8 text-[0.9375rem] text-deep-muted">
-            Review draft. Facts marked &ldquo;Sample data&rdquo;, the contact details and text in [brackets] are waiting for the company. The film and
-            pictures were made for this draft and do not show company facilities or staff.
+        ))}
+      </nav>
+      <div className="lg:col-span-3">
+        <h2 className="font-semibold">Contact</h2>
+        <address className="mt-3 space-y-1 not-italic text-muted">
+          <p>
+            <a href={`mailto:${site.email}`} className={link}>
+              {site.email}
+            </a>
           </p>
-        )}
+          <p>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={link}>
+              {site.phone}
+            </a>
+          </p>
+          <p className="py-1.5">
+            {site.address}
+          </p>
+          {site.social.map(({ label, href }) =>
+            href ? (
+              <p key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                  {label}
+                </a>
+              </p>
+            ) : null,
+          )}
+        </address>
       </div>
-    </footer>
-  );
-}
+    </div>
+    <div className="wrap small border-t border-steel py-7 text-muted">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 lg:pr-20">
+        <p className="mr-auto">© {site.name}</p>
+        <Link href="/privacy" className={link}>
+          Privacy policy
+        </Link>
+        <Link href="/terms" className={link}>
+          Terms of use
+        </Link>
+        <AnalyticsChoice className={link} />
+        <PointerSwitch />
+      </div>
+      <AddToHome className="mt-3" />
+      {site.draft && (
+        <p className="mt-4 max-w-3xl">
+          Review draft. Names, numbers, addresses, certificates and the list of materials are samples. Photographs are stand-ins and do not show the company&rsquo;s plant or people.
+        </p>
+      )}
+    </div>
+  </footer>
+);

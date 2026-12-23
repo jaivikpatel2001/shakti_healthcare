@@ -3,15 +3,22 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { quickFind } from "@/lib/search";
+import { menu } from "@/config/navigation";
+import { matches, products } from "@/content/products";
 import { useSearchCount } from "@/lib/track";
 
-/** Product search with results under the field. Enter opens the first one. For the menu and the 404 page. */
+const pages = menu.flatMap(({ label, href, children }) => children ?? [{ label, href, note: "" }]);
+
+/** Finds materials and pages as you type. Enter opens the first result. In the menu and on the 404 page. */
 export function QuickSearch({ onPick }: { onPick?: () => void }) {
   const id = useId();
   const [query, setQuery] = useState("");
-  const found = quickFind(query);
-  useSearchCount(query, found.length);
+  const words = query.trim();
+  const found = words.length < 2 ? [] : [
+    ...products.filter((product) => matches(product, words)).map(({ id, name, cas }) => ({ href: `/products/${id}`, label: name, note: `CAS ${cas}` })),
+    ...pages.filter(({ label, note }) => `${label} ${note}`.toLowerCase().includes(words.toLowerCase())).map(({ href, label }) => ({ href, label, note: "Page" })),
+  ].slice(0, 5);
+  useSearchCount(words, found.length);
 
   return (
     <form
@@ -22,38 +29,30 @@ export function QuickSearch({ onPick }: { onPick?: () => void }) {
         event.currentTarget.querySelector<HTMLAnchorElement>("a")?.click();
       }}
     >
-      <label htmlFor={id} className="block font-semibold">
-        Search a product or CAS number
+      <label htmlFor={id} className="font-semibold">
+        Search a material, CAS number or page
       </label>
-      <div className="relative mt-2">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
-        <input
-          id={id}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          autoComplete="off"
-          enterKeyHint="search"
-          className="h-12 w-full rounded border border-control bg-paper pl-11 pr-3 text-base"
-        />
+      <div className="relative">
+        <input id={id} type="search" value={query} onChange={(event) => setQuery(event.target.value)} maxLength={60} autoComplete="off" enterKeyHint="search" className="field rounded-full! pl-12!" />
+        <Search className="pointer-events-none absolute bottom-4 left-4.5 size-5 text-muted" aria-hidden />
       </div>
       <div role="status">
         {found.length > 0 && (
           <ul className="mt-2">
-            {found.map((product) => (
-              <li key={product.id}>
-                <Link href={product.href} onClick={onPick} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b border-rule py-2 hover:text-action">
-                  <span className="font-semibold">{product.name}</span>
-                  <span className="tabular-nums text-muted">CAS {product.cas}</span>
+            {found.map(({ href, label, note }) => (
+              <li key={href}>
+                <Link href={href} onClick={onPick} className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 border-b border-steel py-2 hover:text-action">
+                  <span className="font-semibold">{label}</span>
+                  <span className="small tabular-nums text-muted">{note}</span>
                 </Link>
               </li>
             ))}
           </ul>
         )}
-        {query.trim() && !found.length && (
+        {words.length > 1 && !found.length && (
           <p className="mt-3 text-muted">
-            Nothing here matches &ldquo;{query}&rdquo;.{" "}
-            <Link href={`/contact?product=${encodeURIComponent(query)}`} onClick={onPick} className="link">
+            Nothing here matches &ldquo;{words}&rdquo;.{" "}
+            <Link href={`/contact?product=${encodeURIComponent(words)}`} onClick={onPick} className="link text-ink">
               Ask us about it
             </Link>
           </p>
