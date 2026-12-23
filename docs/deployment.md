@@ -46,7 +46,7 @@ Vercel named these records on 23 December 2026. They go in at GoDaddy, under **D
 | --- | --- | --- |
 | `CNAME` | `staging` | `23366a8b83a18a4b.vercel-dns-017.com` |
 | `A` | `@` | `216.198.79.1`, and no other `A` record |
-| `CNAME` | `www` | `23366a8b83a18a4b.vercel-dns-017.com` |
+| `CNAME` | `www` | `shaktihealthcare.com` |
 
 There is no email on this domain at the moment. If it gets one later, leave its `MX` and `TXT` records alone.
 
