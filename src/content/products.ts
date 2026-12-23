@@ -1,164 +1,136 @@
-import { sample } from "@/lib/sample";
-
 /**
- * The list of materials is a sample until the company sends its own. The chemistry is real: CAS numbers, formulas and weights were
- * checked against PubChem on 23 December 2026, and the routes are the textbook ones, not the company's.
+ * The product list, from the sheet Shakti Healthcare supplied on 23 December 2026. The website, the catalogue and its PDF all read this file.
+ *
+ * One line is one product: name, CAS number and pharmacopoeia exactly as the sheet prints them, then the formula and the molecular
+ * weight from PubChem. Add, change or remove a line here, run `npm run catalogue:pdf`, and every page follows.
+ *
+ * A sixth value means: the printed CAS number does not belong to this name. It is the number PubChem lists instead. Visitors see the
+ * printed one with "to be confirmed". Once the company has confirmed it, correct the number and delete the sixth value.
  */
+type Line = [name: string, cas: string, pharmacopoeia: string, formula: string, weight: string, check?: string];
 
+const lists = {
+  steroids: [
+    ["Beclomethasone Dipropionate", "5534-09-8", "IP/BP/USP/EP", "C28H37ClO7", "521.0"],
+    ["Betamethasone Dipropionate", "5593-20-4", "IP/BP/USP/EP", "C28H37FO7", "504.6"],
+    ["Betamethasone Sodium Phosphate", "151-73-5", "IP/BP/USP/EP", "C22H28FNa2O8P", "516.4"],
+    ["Betamethasone Acetate", "987-24-6", "BP/USP", "C24H31FO6", "434.5"],
+    ["Betamethasone Valerate", "2152-44-5", "IP/BP/USP/EP", "C27H37FO6", "476.6"],
+    ["Betamethasone", "378-44-9", "IP/BP/USP/EP", "C22H29FO5", "392.5"],
+    ["Budesonide", "51333-22-3", "IP/BP/USP/EP", "C25H34O6", "430.5"],
+    ["Clobetasol Propionate", "21522-46-7", "IP/BP/USP/EP", "C25H32ClFO5", "467.0", "25122-46-7"],
+    ["Clobetasone Butyrate", "25122-57-0", "IP", "C26H32ClFO5", "479.0"],
+    ["Deflazacort", "14484-47-0", "IH", "C25H31NO6", "441.5"],
+    ["Desoximetasone", "382-67-2", "USP", "C22H29FO4", "376.5"],
+    ["Dexamethasone", "50-02-2", "IP/BP/USP/EP", "C22H29FO5", "392.5"],
+    ["Dexamethasone Sodium Phosphate", "2392-39-4", "IP/BP/USP/EP", "C22H28FNa2O8P", "516.4"],
+    ["Dexamethasone Acetate", "1177-87-3", "IP/BP/USP", "C24H31FO6", "434.5"],
+    ["Dutasteride", "164656-23-9", "IP/BP/USP", "C27H30F6N2O2", "528.5"],
+    ["Fluocinonide", "356-12-7", "USP", "C26H32F2O7", "494.5"],
+    ["Fluocinolone Acetonide", "67-73-2", "IP/BP/USP", "C24H30F2O6", "452.5"],
+    ["Fluorometholone", "426-13-1", "IP/BP/USP", "C22H29FO4", "376.5"],
+    ["Fluorometholone Acetate", "3801-06-7", "USP", "C24H31FO5", "418.5"],
+    ["Halobetasol Propionate", "66852-54-8", "USP", "C25H31ClF2O5", "485.0"],
+    ["Hydrocortisone", "50-23-7", "BP/USP/EP", "C21H30O5", "362.5"],
+    ["Hydrocortisone Acetate", "50-03-2", "IP/BP/USP/EP", "C23H32O6", "404.5", "50-03-3"],
+    ["Hydrocortisone Hemisuccinate", "83784-20-7", "IP/USP/BP", "C25H36O9", "480.5"],
+    ["Methylprednisolone", "8343-2", "IP/BP/USP/EP", "C22H30O5", "374.5", "83-43-2"],
+    ["Methylprednisolone Hemisuccinate", "2921-57-5", "USP/IP/BP", "C26H34O8", "474.5"],
+    ["Methylprednisolone Acetate", "561-36-1", "IP/BP/USP/EP", "C24H32O6", "416.5", "53-36-1"],
+    ["Mometasone Furoate", "83919-23-7", "IP/USP/EP/BP", "C27H30Cl2O6", "521.4"],
+    ["Prednisolone Acetate", "52-21-1", "IP/BP/USP/EP", "C23H30O6", "402.5"],
+    ["Prednisolone Sodium Phosphate", "125-02-0", "IP/BP/USP/EP", "C21H27Na2O8P", "484.4"],
+    ["Triamcinolone", "124-94-7", "IP/BP/USP/EP", "C21H27FO6", "394.4"],
+    ["Triamcinolone Acetonide", "76-25-5", "IP/BP/USP/EP", "C24H31FO6", "434.5"],
+  ],
+  "steroids-under-development": [
+    ["Desonide", "638-94-8", "USP", "C24H32O6", "416.5"],
+    ["Diflucortolone Valerate", "59198-70-8", "BP/EP", "C27H36F2O5", "478.6"],
+    ["Difluprednate", "23674-86-4", "IH", "C27H34F2O7", "508.5"],
+    ["Finasteride", "98319-26-7", "IP/BP/EP", "C23H36N2O2", "372.5"],
+    ["Fludrocortisone Acetate", "514-36-3", "IP/BP/USP/EP", "C23H31FO6", "422.5"],
+    ["Fluticasone Furoate", "397864-44-7", "USP/EP", "C27H29F3O6S", "538.6"],
+    ["Fluticasone Propionate", "80874-14-2", "IP/BP/EP", "C25H31F3O5S", "500.6", "80474-14-2"],
+    ["Loteprednol Etabonate", "82034-46-6", "IH", "C24H31ClO7", "466.9"],
+    ["Prednisolone Sodium Metasulfobenzoate", "630-67-1", "IH", "C28H31NaO9S", "566.6"],
+    ["Methylprednisolone Aceponate", "86401-95-8", "IH", "C27H36O7", "472.6"],
+  ],
+  vitamins: [
+    ["Methylcobalamin", "13422-55-4", "IP/JP/USP", "C63H91CoN13O14P", "1344.4"],
+    ["Hydroxocobalamin", "13422-51-0", "IP/USP", "C62H89CoN13O15P", "1346.4"],
+    ["Hydroxocobalamin Acetate", "22465-48-1", "BP/EP", "C64H91CoN13O16P", "1388.4"],
+    ["Hydroxocobalamin Chloride", "58288-50-9", "BP/EP", "C62H90ClCoN13O15P", "1382.8"],
+    ["Hydroxocobalamin Sulfate", "167223-03-02", "BP/EP", "C62H91CoN13O19PS", "1444.4", "167223-03-2"],
+  ],
+} satisfies Record<string, Line[]>;
+
+/** The three groups of the sheet, under the sheet's own names. `decides` is general chemistry, not a statement about one product. */
 export const families = {
-  actives: { name: "Active ingredients", one: "Active ingredient", text: "The substance in a medicine that treats the patient. Made under good manufacturing practice from the defined starting material onwards.",
-    decides: [["Related substances", "Every impurity above its threshold is named, measured and held below its limit."], ["Crystal form", "The same molecule can stack in more than one way, and the way it stacks decides how it dissolves."], ["Residual solvents", "Drying has to remove the solvent without changing the crystal."], ["Particle size", "It decides how the powder flows, mixes and dissolves in your own process."]],
+  steroids: {
+    name: "Steroids Products",
+    short: "Steroids",
+    status: "Current range",
+    text: "Corticosteroids, which calm inflammation and allergy, and dutasteride, which blocks an enzyme. All are built on the same four rings.",
+    heading: "What decides the quality",
+    decides: [
+      ["Related substances", "Steroids differ by a single atom or bond. Close relatives are the hardest impurities to separate, so the laboratory looks for them by name."],
+      ["Crystal form", "The same molecule can stack in more than one way, and the way it stacks decides how it dissolves."],
+      ["Particle size", "Most of these substances barely dissolve in water. How fine the powder is decides how evenly it spreads through a cream, a tablet or an inhaler."],
+      ["Residual solvents", "Drying has to remove the solvent without changing the crystal."],
+    ],
   },
-  intermediates: { name: "Intermediates", one: "Intermediate", text: "The step before the active ingredient. Making it ourselves means its impurities are known before they can reach the next reaction.",
-    decides: [["Position of each group", "A group on the wrong atom gives a twin of the molecule that the next step cannot tell apart."], ["What is left over", "Unused starting material travels on. It is easiest to remove here, where nothing else depends on it yet."], ["Water content", "Many next steps fail when the intermediate is damp, so drying ends on a test and not on a clock."]],
+  "steroids-under-development": {
+    name: "Steroids Products (Under Development)",
+    short: "Under development",
+    status: "Under development",
+    text: "These products are still being developed. They are not available yet. Ask us how far a product has come.",
+    heading: "What comes before the first delivery",
+    decides: [
+      ["A process that repeats", "The same recipe has to give the same powder, batch after batch, at the size of the plant."],
+      ["A specification", "Each limit needs a test that can prove it, and a reason why the limit is where it is."],
+      ["Stability", "Samples are stored and tested over time. Only that shows how long the material stays within its limits."],
+    ],
   },
-  minerals: { name: "Mineral salts", one: "Mineral salt", text: "Inorganic salts precipitated from solution, used as fillers, antacids and mineral sources.",
-    decides: [["Elemental impurities", "Lead, cadmium, arsenic and mercury come in with the raw material, so the source is chosen and tested first."], ["Shape and density", "Two powders with the same assay can fill a tablet press very differently."], ["Washing", "The by-product is a dissolved salt. Washing continues until the test says it is gone."]],
+  vitamins: {
+    name: "Vitamins Products",
+    short: "Vitamins",
+    status: "Current range",
+    text: "Five forms of vitamin B12. A cobalt atom sits at the centre of each molecule and gives the crystals their deep red colour.",
+    heading: "What decides the quality",
+    decides: [
+      ["Light", "Cobalamins break down in daylight. The less light a batch meets on its way to the drum, the better."],
+      ["Water", "The crystals take up and give off water easily, so assay is calculated on the dried substance."],
+      ["Related cobalamins", "One form of B12 can turn into another. The laboratory measures how much of each is present."],
+    ],
   },
 } as const;
 export type Family = keyof typeof families;
 
-export type Product = {
-  id: string;
-  name: string;
-  alias?: string;
-  family: Family;
-  cas: string;
-  formula: string;
-  weight: string;
-  use: string;
-  text: string;
-  route: { from: string[]; step: string; watch: string };
-  tests: string[];
-};
+/** What the short names on the sheet stand for. */
+export const standards = {
+  IP: "Indian Pharmacopoeia",
+  BP: "British Pharmacopoeia",
+  USP: "United States Pharmacopeia",
+  EP: "European Pharmacopoeia",
+  JP: "Japanese Pharmacopoeia",
+  IH: "In-house specification",
+} as const;
+export type Standard = keyof typeof standards;
 
-/** The same for every material until each one has its own data sheet. */
-export const packing = [
-  ["Grade", sample("IP, BP, Ph. Eur. or USP, as your specification asks")],
-  ["Pack", sample("25 kg fibre drum with two polyethylene liners")],
-  ["Storage and retest", sample("Below 30 °C, dry and out of the light. Retest after 36 months")],
-];
+export type Product = { id: string; family: Family; name: string; cas: string; pharmacopoeia: string; formula: string; weight: string; check?: string };
 
-export const products: Product[] = sample([
-  {
-    id: "aspirin",
-    name: "Aspirin",
-    alias: "Acetylsalicylic acid",
-    family: "actives",
-    cas: "50-78-2",
-    formula: "C9H8O4",
-    weight: "180.16",
-    use: "Relieves pain and fever, and keeps platelets from clotting",
-    text: "White crystals or powder that slowly break down in moist air, so drying, packing and storage matter as much as the reaction.",
-    route: { from: ["Salicylic acid", "Acetic anhydride"], step: "Acetylation", watch: "Moisture splits aspirin back into salicylic acid, so free salicylic acid is followed from the reactor to the drum." },
-    tests: ["Assay", "Free salicylic acid", "Related substances", "Loss on drying", "Particle size"],
-  },
-  {
-    id: "metronidazole",
-    name: "Metronidazole",
-    alias: "2-Methyl-5-nitroimidazole-1-ethanol",
-    family: "actives",
-    cas: "443-48-1",
-    formula: "C6H9N3O3",
-    weight: "171.15",
-    use: "Treats infections caused by anaerobic bacteria and protozoa",
-    text: "White to yellowish crystalline powder that darkens in light, so it is handled and packed away from it.",
-    route: { from: ["2-Methyl-5-nitroimidazole", "Ethylene oxide"], step: "Hydroxyethylation", watch: "The starting imidazole is also the main impurity to remove, so conversion and crystallisation decide the result." },
-    tests: ["Assay", "Related substances", "Residual ethylene oxide", "Loss on drying", "Appearance of solution"],
-  },
-  {
-    id: "diclofenac-sodium",
-    name: "Diclofenac sodium",
-    family: "actives",
-    cas: "15307-79-6",
-    formula: "C14H10Cl2NNaO2",
-    weight: "318.13",
-    use: "Reduces pain and inflammation",
-    text: "White to slightly yellowish powder that takes up water from the air. The sodium salt forms in the last step.",
-    route: { from: ["Diclofenac lactam", "Sodium hydroxide"], step: "Ring opening", watch: "Unreacted lactam is a named impurity in the pharmacopoeia, so the reaction runs until the laboratory confirms it has gone." },
-    tests: ["Assay", "Related substances", "Clarity and colour of solution", "pH", "Loss on drying"],
-  },
-  {
-    id: "salicylic-acid",
-    name: "Salicylic acid",
-    alias: "2-Hydroxybenzoic acid",
-    family: "intermediates",
-    cas: "69-72-7",
-    formula: "C7H6O3",
-    weight: "138.12",
-    use: "Starting material for aspirin",
-    text: "Fine white needles or powder. Its purity sets the ceiling for the aspirin made from it.",
-    route: { from: ["Sodium phenoxide", "Carbon dioxide"], step: "Carboxylation, then acidification", watch: "Temperature steers the reaction to the right position on the ring. Phenol left behind has to be washed out." },
-    tests: ["Assay", "Related substances", "Phenol", "Chlorides and sulfates", "Loss on drying"],
-  },
-  {
-    id: "2-methyl-5-nitroimidazole",
-    name: "2-Methyl-5-nitroimidazole",
-    alias: "2-Methyl-4(5)-nitroimidazole",
-    family: "intermediates",
-    cas: "696-23-1",
-    formula: "C4H5N3O2",
-    weight: "127.10",
-    use: "Intermediate for metronidazole and related nitroimidazoles",
-    text: "Off-white to pale yellow powder that carries the ring and the nitro group into the final molecule.",
-    route: { from: ["2-Methylimidazole", "Nitric acid"], step: "Nitration", watch: "Nitration gives off heat, so the acid goes in slowly and cooling capacity is proven before the first batch." },
-    tests: ["Assay", "Related substances", "Water content", "Sulfated ash"],
-  },
-  {
-    id: "diclofenac-lactam",
-    name: "Diclofenac lactam",
-    alias: "1-(2,6-Dichlorophenyl)indolin-2-one",
-    family: "intermediates",
-    cas: "15362-40-0",
-    formula: "C14H9Cl2NO",
-    weight: "278.13",
-    use: "Last intermediate before diclofenac",
-    text: "Crystalline solid that can be purified thoroughly before the final step, where there is less room to correct anything.",
-    route: { from: ["2-Chloro-N-(2,6-dichlorophenyl)-N-phenylacetamide", "Aluminium chloride"], step: "Ring closure", watch: "The aluminium has to be washed out completely, because the next step is the active ingredient itself." },
-    tests: ["Assay", "Related substances", "Residual aluminium", "Loss on drying"],
-  },
-  {
-    id: "calcium-hydrogen-phosphate",
-    name: "Calcium hydrogen phosphate",
-    alias: "Dibasic calcium phosphate, anhydrous",
-    family: "minerals",
-    cas: "7757-93-9",
-    formula: "CaHPO4",
-    weight: "136.06",
-    use: "Filler for tablets and capsules, and a source of calcium",
-    text: "White powder that does not take up water and flows well at the right particle size.",
-    route: { from: ["Phosphoric acid", "Calcium hydroxide"], step: "Neutralisation", watch: "Acidity and temperature decide whether the anhydrous form or the dihydrate falls out of solution." },
-    tests: ["Assay", "Loss on ignition", "Elemental impurities", "Acid-insoluble matter", "Particle size"],
-  },
-  {
-    id: "calcium-carbonate",
-    name: "Calcium carbonate",
-    alias: "Precipitated calcium carbonate",
-    family: "minerals",
-    cas: "471-34-1",
-    formula: "CaCO3",
-    weight: "100.09",
-    use: "Antacid, source of calcium and tablet filler",
-    text: "Fine white powder. Precipitation gives an even particle shape that ground limestone cannot match.",
-    route: { from: ["Calcium hydroxide", "Carbon dioxide"], step: "Carbonation", watch: "Gas flow and temperature set the crystal shape, and the shape sets the bulk density a tablet press sees." },
-    tests: ["Assay", "Magnesium and alkali metals", "Elemental impurities", "Loss on drying", "Bulk density"],
-  },
-  {
-    id: "magnesium-hydroxide",
-    name: "Magnesium hydroxide",
-    family: "minerals",
-    cas: "1309-42-8",
-    formula: "Mg(OH)2",
-    weight: "58.32",
-    use: "Antacid and laxative",
-    text: "Fine white powder, almost insoluble in water. Usually finished as a powder or a wet paste for suspensions.",
-    route: { from: ["Magnesium chloride", "Sodium hydroxide"], step: "Precipitation", watch: "The by-product is table salt dissolved in the liquid. Washing continues until chloride is below its limit." },
-    tests: ["Assay", "Chlorides", "Soluble substances", "Elemental impurities", "Loss on ignition"],
-  },
-]);
+export const products: Product[] = (Object.entries(lists) as [Family, Line[]][]).flatMap(([family, lines]) =>
+  lines.map(([name, cas, pharmacopoeia, formula, weight, check]) => ({ id: name.toLowerCase().replace(/ /g, "-"), family, name, cas, pharmacopoeia, formula, weight, check })),
+);
 
 export const findProduct = (id: string) => products.find((product) => product.id === id);
+export const inFamily = (family: Family) => products.filter((product) => product.family === family);
+export const meets = ({ pharmacopoeia }: Product, standard: Standard) => pharmacopoeia.split("/").includes(standard);
 
-/** Spaces and hyphens do not matter, so "50782" finds 50-78-2. */
+/** The molecule without its ester or salt: "Betamethasone Valerate" and "Betamethasone" share one. */
+export const parentOf = ({ name }: Product) => name.split(" ")[0];
+
+/** Spaces and hyphens do not matter, so "378449" finds 378-44-9. A corrected CAS number finds its product as well. */
 const plain = (text: string) => text.toLowerCase().replace(/[\s-]/g, "");
-export const matches = ({ name, alias, cas, use }: Product, query: string) => plain([name, alias, cas, use].join("|")).includes(plain(query));
+export const matches = ({ name, cas, check, family }: Product, query: string) =>
+  plain([name, cas, check, family === "vitamins" && "vitamin B12"].filter(Boolean).join("|")).includes(plain(query));

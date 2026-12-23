@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. Two more packages reach the browser: `lucide-react` for icons and `lenis` for soft scrolling. The microscope is plain WebGL2 and every other movement is CSS, so there is no 3D or animation library.
+Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. Three more packages reach the browser: `lucide-react` for icons, `lenis` for soft scrolling, and `page-flip` for the catalogue, on that page only. The microscope is plain WebGL2 and every other movement is CSS, so there is no 3D or animation library.
 
 This repository stands alone. It shares no code, assets or settings with any other website.
 
@@ -11,9 +11,10 @@ This repository stands alone. It shares no code, assets or settings with any oth
 | `/` | The story from slide to sealed drum, then materials, a walk through the plant, figures, an X-ray test, release rules, scale-up, documents and articles |
 | `/manufacturing` | The seven machines down one filling pipe, and the batch record |
 | `/infrastructure` | Six areas in material order, plant data, clean areas, utilities |
-| `/products` | One list with a family filter and search |
-| `/products/family/[family]` | One family: its materials and what decides their quality |
-| `/products/[product]` | Its crystals under a live microscope, tests, label data, and the reaction that makes it |
+| `/products` | The product list in three sections, with search and a pharmacopoeia filter |
+| `/products/family/[family]` | One section: its products and what decides their quality |
+| `/products/[product]` | One product: CAS number, pharmacopoeias, formula, status |
+| `/product-catalogue` | The [catalogue](catalogue.md): a book of 12 pages to turn, and its PDF |
 | `/quality` | Four gates, four labels, laboratory, an X-ray test to try, quality system |
 | `/compliance` | Certificates, guidelines, document request, audit request |
 | `/development` | From route to validated process, scale, process improvement |
@@ -36,7 +37,8 @@ There is no page for sourcing, distribution or buying advice, because the compan
 | `src/app/launch` | The [launch page](launch.md), with a layout of its own, so nothing of the website is behind it |
 | `src/content` | All text and data, separate from layout |
 | `src/components/scope` | The microscope: `engine` draws, `colours` holds the optics, `timeline` turns a scroll position into a view, `Story` is the homepage scene, `Microscope` the one a visitor can work |
-| `src/components/plant` | Drawings and objects from the plant: the seven stations, the walk, figures, X-ray test, stickers, drum label, status list, nameplate, scale drawing |
+| `src/components/plant` | Drawings and objects from the plant: the seven stations, the walk, figures, X-ray test, stickers, product label, status list, nameplate, scale drawing |
+| `src/components/catalogue` | The pages of the catalogue, the book and its controls |
 | `src/components/launch` | The opening: countdown, ribbon, scissors, confetti, sound |
 | `src/components/interactions` | Pointer and click crystals. Loaded only where a mouse is used and motion is allowed |
 | `src/components/ui` | Page head, photo, form, search, article list, closing band |
@@ -54,7 +56,7 @@ There is no page for sourcing, distribution or buying advice, because the compan
 - **Still pictures of crystals** in `public/images/scope` were drawn by the same engine. They are ours and need no licence.
 - **Sample details.** `sample()` marks a made-up value and changes nothing on the page. `check:content` lists them.
 - **Photographs.** `next.config.ts` looks in `public/images/photos` when the site is built. A file found there replaces the stand-in of the same name.
-- **Forms.** `EmailForm` prepares an email in the visitor's own program. There is no server and nothing is stored. A field's `name` is its label in the email. Links can fill fields: `/contact?about=audit&product=Aspirin`.
+- **Forms.** `EmailForm` prepares an email in the visitor's own program. There is no server and nothing is stored. A field's `name` is its label in the email. Links can fill fields: `/contact?about=audit&product=Deflazacort`.
 - **Closed pages.** Every page starts with a check of its switch. See [page visibility](page-visibility.md).
 - **Every request passes `src/proxy.ts`.** It decides between the launch page, the website and a real 404, before any page starts to stream.
 - **The steel ring** is one picture, `public/images/scope/ring.webp`, drawn by `python scripts/ring.py`. It marks a look into a machine: the homepage story, the top of Manufacturing, and the launch page. Other pictures stand on their own.

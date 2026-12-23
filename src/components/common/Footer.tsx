@@ -77,7 +77,7 @@ export const Footer = () => (
       <AddToHome className="mt-3" />
       {site.draft && (
         <p className="mt-4 max-w-3xl">
-          Review draft. Names, numbers, addresses, certificates and the list of materials are samples. Photographs are stand-ins and do not show the company&rsquo;s plant or people.
+          Review draft. The list of products is real. Names, numbers, addresses and certificates are samples. Photographs are stand-ins and do not show the company&rsquo;s plant or people.
         </p>
       )}
     </div>

@@ -20,6 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "Products", url: "/products" },
+      { name: "Product catalogue", url: "/product-catalogue" },
       { name: "Plan an audit", url: "/compliance#audit" },
       { name: "Contact", url: "/contact" },
     ].filter(({ url }) => isPageEnabled(url)),

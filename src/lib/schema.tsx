@@ -40,8 +40,8 @@ export const crumbsSchema = (steps: { name: string; href?: string }[]) => ({
   itemListElement: steps.map(({ name, href }, i) => ({ "@type": "ListItem", position: i + 1, name, ...(href && { item: site.url + href }) })),
 });
 
-/** Describes the substance itself, not an offer: name, other names and CAS number. */
-export const productSchema = ({ id, name, alias, cas, text }: Product) => ({
+/** Describes the substance itself, not an offer. A CAS number that still has to be confirmed is left out. */
+export const productSchema = ({ id, name, cas, check, formula }: Product) => ({
   "@type": "WebPage",
   name,
   url: `${site.url}/products/${id}`,
@@ -49,9 +49,7 @@ export const productSchema = ({ id, name, alias, cas, text }: Product) => ({
   about: {
     "@type": "Thing",
     name,
-    ...(alias && { alternateName: alias }),
-    identifier: { "@type": "PropertyValue", propertyID: "CAS", value: cas },
-    description: text,
+    identifier: [...(check ? [] : [["CAS", cas]]), ["Molecular formula", formula]].map(([propertyID, value]) => ({ "@type": "PropertyValue", propertyID, value })),
   },
 });
 

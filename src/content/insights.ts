@@ -1,5 +1,3 @@
-import { stillOf } from "@/components/scope/materials";
-
 /** Articles written for this site from general science. They describe the field, not the company's own results. */
 export type Article = { id: string; title: string; lead: string; picture: string; minutes: number; published: string; sections: { title: string; body: string[] }[] };
 
@@ -8,7 +6,7 @@ export const articles: Article[] = [
     id: "same-molecule-two-crystals",
     title: "The same molecule, two different crystals",
     lead: "Two powders can have the same name, the same formula and the same purity, and still dissolve at different speeds.",
-    picture: stillOf("salicylic-acid"),
+    picture: "/images/scope/needles.webp",
     minutes: 3,
     published: "2026-12-23",
     sections: [

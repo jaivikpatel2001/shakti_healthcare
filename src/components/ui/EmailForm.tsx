@@ -10,7 +10,7 @@ type Props = { subject: string; button: string; children: ReactNode };
 /**
  * Prepares an email in the visitor's own program. The site has no server to send it from, and keeps nothing.
  * Every field's `name` is its label in the email. A field called "Subject" becomes the subject line.
- * `data-from` fills a field from the address: /contact?about=audit, /contact?product=Aspirin.
+ * `data-from` fills a field from the address: /contact?about=audit, /contact?product=Budesonide.
  */
 export function EmailForm({ subject, button, children }: Props) {
   const form = useRef<HTMLFormElement>(null);

@@ -24,6 +24,7 @@ Open http://localhost:3000. On your own computer every page is open. No settings
 | `npm run lint` | ESLint |
 | `npm run check:content` | Lists every fact and photo still missing. Fails until the list is empty |
 | `npm run check:seo -- http://localhost:3000` | Checks titles, descriptions, structured data, closed pages and 404s on a running site |
+| `npm run catalogue:pdf -- http://localhost:3000` | Makes the PDF of the catalogue again from the running site |
 | `node scripts/build-icons.mjs` | Draws the app icons and the share picture again after a logo change |
 
 ## Where to change things
@@ -31,7 +32,7 @@ Open http://localhost:3000. On your own computer every page is open. No settings
 | To change | Edit |
 | --- | --- |
 | Which pages are open | `src/config/page-visibility.ts`. Change `false` to `true` and push |
-| Products | `src/content/products.ts`. Replace the nine samples, then take `sample()` away. Crystal shapes are in `src/components/scope/materials.ts` |
+| Products | `src/content/products.ts`, one line for each. The website and the catalogue both read it. Then make the PDF again, see [catalogue](docs/catalogue.md) |
 | Plant figures and utilities | `src/content/plant.ts` |
 | Certificates, documents, audits | `src/content/compliance.ts` |
 | The seven process steps | `src/content/process.ts` |

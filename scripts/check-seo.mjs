@@ -79,7 +79,7 @@ await Promise.all(
   }),
 );
 
-for (const path of ["/products/nope", "/products/aspirin/nope", "/nope"]) {
+for (const path of ["/products/nope", "/products/betamethasone/nope", "/nope"]) {
   const { status } = await fetch(base + path);
   if (status !== 404) problems.push(`${path}: answers ${status} instead of 404`);
 }

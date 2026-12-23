@@ -1,25 +1,34 @@
-import { ProductList } from "@/components/plant/ProductList";
+import Link from "next/link";
+import { Portfolio } from "@/components/plant/Portfolio";
 import { Closing } from "@/components/ui/Closing";
 import { PageHead } from "@/components/ui/PageHead";
+import { catalogue } from "@/content/catalogue";
 import { photos } from "@/content/photos";
+import { families } from "@/content/products";
 import { pageMeta } from "@/lib/meta";
 import { isPageEnabled } from "@/lib/pages";
 import { JsonLd, productListSchema } from "@/lib/schema";
 import { ComingSoon } from "@/sections/ComingSoon";
 
-const lead = "Every material is listed with the reaction that makes it, because we are the ones who run it.";
-export const metadata = pageMeta("Materials we manufacture", lead, "/products");
+const lead = "Steroids and vitamin B12, each with its CAS number and pharmacopoeias. Search the list here, or turn the pages of the catalogue.";
+export const metadata = pageMeta("Products we manufacture", lead, "/products");
 
 export default function Products() {
   if (!isPageEnabled("/products")) return <ComingSoon name="products" />;
   return (
     <>
       <JsonLd data={productListSchema} />
-      <PageHead title="Materials we manufacture" lead={lead} photo={photos.crystals} />
-      <section className="section wrap">
-        <h2 className="sr-only">Find a material</h2>
-        <ProductList />
-      </section>
+      <PageHead title="Products we manufacture" lead={lead} photo={photos.crystals} contents={Object.entries(families).map(([id, { short }]) => ({ id, label: short }))}>
+        <Link href={catalogue.href} className="btn btn-primary">
+          Open the catalogue
+        </Link>
+        {isPageEnabled(catalogue.href) && (
+          <a href={catalogue.file} download className="btn btn-line">
+            Download PDF
+          </a>
+        )}
+      </PageHead>
+      <Portfolio />
       <Closing
         title="Not on the list?"
         text="Tell us the material and its limits. Development checks whether the route, the hazards and the equipment fit."

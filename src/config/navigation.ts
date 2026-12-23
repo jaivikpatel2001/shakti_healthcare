@@ -18,10 +18,11 @@ export const menu: NavItem[] = [
     label: "Products",
     href: "/products",
     children: [
-      { label: "All materials", href: "/products", note: "Search by name, use or CAS number" },
-      { label: "Active ingredients", href: "/products/family/actives", note: "The substance that treats the patient" },
-      { label: "Intermediates", href: "/products/family/intermediates", note: "The step before the active ingredient" },
-      { label: "Mineral salts", href: "/products/family/minerals", note: "Fillers, antacids and mineral sources" },
+      { label: "All products", href: "/products", note: "Search by name or CAS number" },
+      { label: "Steroids", href: "/products/family/steroids", note: "Corticosteroids and dutasteride" },
+      { label: "Under development", href: "/products/family/steroids-under-development", note: "Steroids we are working on" },
+      { label: "Vitamins", href: "/products/family/vitamins", note: "Five forms of vitamin B12" },
+      { label: "Product catalogue", href: "/product-catalogue", note: "Turn the pages, or download the PDF" },
     ],
   },
   {

@@ -9,7 +9,7 @@ import { environment } from "./environment";
 export const site = {
   name: "Shakti Healthcare",
   url: environment.url,
-  description: "Manufacturer of pharmaceutical raw materials: active ingredients, intermediates and mineral salts.",
+  description: "Manufacturer of active pharmaceutical ingredients: steroids and vitamin B12.",
 
   /** While true: stand-in photos are tagged, the footer says the details are samples, search engines are kept out. */
   draft: true,

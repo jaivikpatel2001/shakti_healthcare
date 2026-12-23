@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Diffraction } from "@/components/plant/Diffraction";
 import { Figures } from "@/components/plant/Figures";
-import { MaterialIndex } from "@/components/plant/MaterialIndex";
+import { PortfolioTeaser } from "@/components/plant/PortfolioTeaser";
 import { ScaleDrawing } from "@/components/plant/ScaleDrawing";
 import { StatusList } from "@/components/plant/StatusList";
 import { Walk } from "@/components/plant/Walk";
@@ -26,7 +26,7 @@ export default function Home() {
             <span className="sm:block">are made of.</span>
           </h1>
           <div className="[--i:1]">
-            <p className="lead max-w-sm text-muted">Active ingredients, intermediates and mineral salts. Made in our own plant, released by our own laboratory.</p>
+            <p className="lead max-w-sm text-muted">Steroid and vitamin B12 active ingredients. Made in our own plant, released by our own laboratory.</p>
             <div className="mt-7 flex flex-wrap gap-2.5 max-sm:*:px-4 max-sm:*:text-[0.9375rem] sm:gap-3">
               <Link href="/products" className="btn btn-primary">
                 See what we make
@@ -54,17 +54,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-panel">
+      <section className="overflow-hidden bg-panel">
         <div className="wrap section">
-          <div className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-12">
-            <h2 className="title lg:col-span-8">White powders, until you look closely</h2>
-            <div className="lg:col-span-4 lg:text-right">
-              <Link href="/products" className="btn btn-primary">
-                Search all materials
-              </Link>
-            </div>
-          </div>
-          <MaterialIndex />
+          <PortfolioTeaser />
         </div>
       </section>
 

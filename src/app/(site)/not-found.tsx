@@ -24,7 +24,7 @@ export default function NotFound() {
               </Link>
               {isPageEnabled("/products") && (
                 <Link href="/products" className="btn btn-line">
-                  See all materials
+                  See all products
                 </Link>
               )}
             </div>

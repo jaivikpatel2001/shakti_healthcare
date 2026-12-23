@@ -15,11 +15,11 @@
 
 ## Facts
 
-1. **Samples are for the review only.** Names, numbers, addresses, certificates and the product list were made up on 23 December 2026 so the site can be judged as a whole. The footer says so on every page, and search engines are kept out while `site.draft` is true.
+1. **Samples are for the review only.** Names, numbers, addresses and certificates were made up on 23 December 2026 so the site can be judged as a whole. The footer says so on every page, and search engines are kept out while `site.draft` is true.
 2. A made-up value stands in `sample("…")`. Write the real one and take `sample()` away. Never add an unmarked guess.
 3. Sample certificates start with SAMPLE, sample email ends in `.example`, and sample telephone numbers start with zeros, so nobody can take them for real or be disturbed by them. A real certificate is named only with its number, authority and date.
 4. General statements about how such a plant works are allowed. They are not claims about our equipment. The page says so where it could be misread.
-5. The product list is a sample. The chemistry of the nine materials was checked against PubChem. The routes are textbook routes.
+5. The 46 products come from the company's own printed list, received on 23 December 2026. Names, CAS numbers and pharmacopoeias stand as printed. Six CAS numbers differ from PubChem: they are shown as "to be confirmed", and `check:content` lists them. Formula and molecular weight come from PubChem.
 
 **Before launch, someone from quality and production should read every page once.** The text describes good practice under ICH Q7. The company has to confirm that it works this way.
 

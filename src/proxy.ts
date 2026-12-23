@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isOpen, launch } from "@/config/launch";
+import { catalogue } from "@/content/catalogue";
 import { isPageEnabled } from "@/lib/pages";
 import { paths } from "@/lib/paths";
 
@@ -34,6 +35,7 @@ export function proxy(request: NextRequest) {
 
   // A page that has started to stream has already answered "200 OK", so an unknown address would look real to a search engine.
   // This checks it first and leads it to an address no page has, which answers with the 404 page and a real 404 status. Files are left to the server.
-  const page = !/\.\w+$/.test(pathname);
+  // The PDF opens and closes with the page of the catalogue.
+  const page = !/\.\w+$/.test(pathname) || (pathname === catalogue.file && !isPageEnabled(catalogue.href));
   return page && !known.has(pathname) ? NextResponse.rewrite(to("/missing"), { status: 404 }) : NextResponse.next();
 }

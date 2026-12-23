@@ -4,18 +4,18 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { menu } from "@/config/navigation";
-import { matches, products } from "@/content/products";
+import { families, matches, products } from "@/content/products";
 import { useSearchCount } from "@/lib/track";
 
 const pages = menu.flatMap(({ label, href, children }) => children ?? [{ label, href, note: "" }]);
 
-/** Finds materials and pages as you type. Enter opens the first result. In the menu and on the 404 page. */
+/** Finds products and pages as you type. Enter opens the first result. In the menu and on the 404 page. */
 export function QuickSearch({ onPick }: { onPick?: () => void }) {
   const id = useId();
   const [query, setQuery] = useState("");
   const words = query.trim();
   const found = words.length < 2 ? [] : [
-    ...products.filter((product) => matches(product, words)).map(({ id, name, cas }) => ({ href: `/products/${id}`, label: name, note: `CAS ${cas}` })),
+    ...products.filter((product) => matches(product, words)).map(({ id, name, cas, family }) => ({ href: `/products/${id}`, label: name, note: family === "steroids-under-development" ? families[family].short : `CAS ${cas}` })),
     ...pages.filter(({ label, note }) => `${label} ${note}`.toLowerCase().includes(words.toLowerCase())).map(({ href, label }) => ({ href, label, note: "Page" })),
   ].slice(0, 5);
   useSearchCount(words, found.length);
@@ -30,7 +30,7 @@ export function QuickSearch({ onPick }: { onPick?: () => void }) {
       }}
     >
       <label htmlFor={id} className="font-semibold">
-        Search a material, CAS number or page
+        Search a product, CAS number or page
       </label>
       <div className="relative">
         <input id={id} type="search" value={query} onChange={(event) => setQuery(event.target.value)} maxLength={60} autoComplete="off" enterKeyHint="search" className="field rounded-full! pl-12!" />

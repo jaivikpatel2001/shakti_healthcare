@@ -16,6 +16,7 @@ const read = (path) => {
       const photo = code.slice(0, code.indexOf(row)).match(/(\w+): $/)[1];
       return own(photo) ? "" : `Stand-in photo ${id}, save the real one as ${photo}.jpg: ${shows}`;
     }).filter((item) => !item.endsWith(" ")),
+    ...find(/\["([^"]+)", "([\d-]+)", "[A-Z/]+", "[^"]+", "[^"]+", "([\d-]+)"\]/g, ([, name, printed, likely]) => `CAS number to confirm, ${name}: the list prints ${printed}, PubChem has ${likely}`),
     ...find(/standIn\("[^"]+", "([^"]+)"/g, (m) => `Stand-in photo: ${m[1]}`),
     ...find(/draftOnly\("[^"]+", "([^"]+)"/g, (m) => `Generated picture, needs a real photo: ${m[1]}`),
   ];

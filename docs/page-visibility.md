@@ -14,7 +14,7 @@ company: false,  // shows "coming soon"
 1. Change `false` to `true`, or the other way round. Save.
 2. Push. The website updates by itself.
 
-All products follow the one switch called `products`.
+All products follow the one switch called `products`. `productCatalogue` opens the [catalogue](catalogue.md) together with its PDF.
 
 `home` is special: `false` closes the whole website, and every address shows the [launch page](launch.md).
 

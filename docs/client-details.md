@@ -2,7 +2,7 @@
 
 Your website is built. So that you can judge it as a whole, we filled every open detail with a made-up one. This document lists each of them, with space for the real one.
 
-72 details and 15 photographs. Prepared on 23 December 2026. A Word copy to type into: [Shakti-Healthcare-client-details.docx](Shakti-Healthcare-client-details.docx).
+77 details and 16 photographs. Prepared on 23 December 2026. A Word copy to type into: [Shakti-Healthcare-client-details.docx](Shakti-Healthcare-client-details.docx).
 
 - Write your answer in the last column, or write "correct" if the sample happens to be right.
 - Write "leave out" if something does not apply. We then remove it from the website.
@@ -24,18 +24,24 @@ Your website is built. So that you can judge it as a whole, we filled every open
 | A9 | LinkedIn page, and any other | Links to linkedin.com only | |
 | A10 (first) | Number of people | 180, on three shifts | |
 
-## B. Materials
+## B. Products
+
+Your list of 46 products is on the website and in the product catalogue, as it is printed. Six CAS numbers differ from PubChem, the public chemical database. They are marked "to be confirmed". Please check these six before the product pages open.
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| B1 (first) | Full list of what you make. Use the table below, or send an Excel list | Nine samples: aspirin, metronidazole, diclofenac sodium, salicylic acid, 2-methyl-5-nitroimidazole, diclofenac lactam, calcium hydrogen phosphate, calcium carbonate, magnesium hydroxide | |
-| B2 | Grade of each material | IP, BP, Ph. Eur. or USP | |
-| B3 | Pack of each material | 25 kg fibre drum, two liners | |
-| B4 | Storage and retest period of each material | Below 30 °C, dry and dark, 36 months | |
-| B5 | Are the three groups right? | Active ingredients, intermediates, mineral salts | |
-| B6 | A chemist's check of the material pages | Textbook chemistry, checked against PubChem | |
+| B1 | CAS number of Clobetasol Propionate | Your list: 21522-46-7. PubChem: 25122-46-7 | |
+| B2 | CAS number of Hydrocortisone Acetate | Your list: 50-03-2. PubChem: 50-03-3 | |
+| B3 | CAS number of Methylprednisolone | Your list: 8343-2. PubChem: 83-43-2 | |
+| B4 | CAS number of Methylprednisolone Acetate | Your list: 561-36-1. PubChem: 53-36-1 | |
+| B5 | CAS number of Fluticasone Propionate | Your list: 80874-14-2. PubChem: 80474-14-2 | |
+| B6 | CAS number of Hydroxocobalamin Sulfate | Your list: 167223-03-02. PubChem: 167223-03-2 | |
+| B7 | What IH means on your list | In-house specification | |
+| B8 | Pack, storage and retest period of each product, if visitors should see them. Use the table below | Not shown | |
+| B9 | Someone technical reads pages 2 to 5 and page 11 of the product catalogue | Written by us | |
+| B10 | A chemist's check of formula and molecular weight on the product pages | Taken from PubChem | |
 
-The Word copy has a table to fill in: Name, CAS number, Group, Grade, Pack, Storage, retest.
+The Word copy has a table to fill in: Product, CAS number, Pharmacopoeia, Pack, Storage, retest, Correct?.
 
 ## C. Plant
 
@@ -58,7 +64,7 @@ The Word copy has a table to fill in: Name, CAS number, Group, Grade, Pack, Stor
 
 ## D. Certificates and licences
 
-Please fill in what you hold and attach a copy of each paper. The website shows made-up numbers now. We delete every certificate you do not hold.
+Please fill in what you hold and attach a copy of each paper. The website shows made-up numbers now. We delete every certificate you do not hold. Your product list carries GMP, ISO and WHO signs. The catalogue leaves them out until we have the papers.
 
 | | Certificate or licence | Number | Issued by | Valid until |
 | --- | --- | --- | --- | --- |
@@ -135,12 +141,14 @@ Please send photographs of your own site. The pictures there now are made by com
 | I13 (first) | Pipework outdoors | Bottom of every page, Contact | |
 | I14 | The plant from outside | Company | |
 | I15 | Your team at a machine | Careers, Manufacturing | |
+| I16 | A person closing a drum, upright format | Product catalogue, page 11 | |
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| I16 | Signed permission from everyone who can be recognised | None | |
-| I17 | Voice recording of the welcome: "Welcome to Shakti Healthcare. We make the material medicines are made of." | A computer voice | |
-| I18 | Logo as a vector file (AI, SVG or PDF) | Redrawn from your JPG | |
+| I17 | Signed permission from everyone who can be recognised | None | |
+| I18 | Voice recording of the welcome: "Welcome to Shakti Healthcare. We make the material medicines are made of." | A computer voice | |
+| I19 | Logo as a vector file (AI, SVG or PDF) | Redrawn from your JPG | |
+| I20 (first) | Which logo is right? Your product list shows another one: a cross with a figure, above "Mfg. of Bulk Drugs (APIs) & Pharma Chemicals" | The logo with the word Shakti | |
 
 ## J. Legal
 

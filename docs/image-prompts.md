@@ -1,8 +1,8 @@
 # Image prompts
 
-Every photograph on this website, with the prompt that makes it. 19 pictures. Written on 23 December 2026 from the shape each one has on the finished pages.
+Every photograph on this website, with the prompt that makes it. 23 pictures. Written on 23 December 2026 from the shape each one has on the finished pages.
 
-**18 are made. HC-15 is missing:** the picture there is a stand-in from Unsplash and carries its number. **Pictures of crystals, powder and machines in the scroll story are not in this list.** The website draws them itself.
+**18 are made. HC-15 is missing:** the picture there is a stand-in from Unsplash and carries its number. **HC-20 to HC-23 are new.** They came with the product catalogue. Until they are made, others of these pictures stand in, so nothing looks empty. **Pictures of crystals, powder and machines in the scroll story are not in this list.** The website draws them itself.
 
 ## How to do it
 
@@ -10,7 +10,7 @@ Every photograph on this website, with the prompt that makes it. 19 pictures. Wr
 2. Ask for the shape and size in the table. If the tool cannot reach the size, take its largest and enlarge it afterwards.
 3. Make four versions and keep the best.
 4. Save it in `public/images/photos` under the file name shown. JPG, PNG, WebP and AVIF all work.
-5. Restart `npm run dev`, or build again. The picture replaces its stand-in on every page that uses it. Nothing in the code has to change.
+5. Restart `npm run dev`, or build again. After a picture for the catalogue, also make the PDF again: `npm run catalogue:pdf`. The picture replaces its stand-in on every page that uses it. Nothing in the code has to change.
 
 **Two kinds of file name**
 
@@ -39,10 +39,14 @@ Every photograph on this website, with the prompt that makes it. 19 pictures. Wr
 | HC-13 | `pipes.draft.jpg` | Bottom of every page. Contact, top | 5:4 | 2500 x 2000 | Yes |
 | HC-14 | `building.draft.jpg` | Company, top | 1:1 | 2400 x 2400 | Yes |
 | HC-15 | `team.draft.jpg` | Careers, top. Manufacturing, batch record | 4:3 | 2400 x 1800 | Yes |
-| HC-16 | `powder.jpg` | Active ingredients, top | 1:1 | 2400 x 2400 | No |
-| HC-17 | `solution.jpg` | Intermediates, top. Development, top | 1:1 | 2400 x 2400 | No |
-| HC-18 | `salt.jpg` | Mineral salts, top | 1:1 | 2400 x 2400 | No |
+| HC-16 | `powder.jpg` | Steroids, top. Products, steroids section. Catalogue, page 7 | 1:1 | 2400 x 2400 | No |
+| HC-17 | `solution.jpg` | Development, top | 1:1 | 2400 x 2400 | No |
+| HC-18 | `salt.jpg` | On no page at present | 1:1 | 2400 x 2400 | No |
 | HC-19 | `crystals.jpg` | Products, top. Insights, top | 1:1 | 2400 x 2400 | No |
+| HC-20 | `steroids.jpg` | Catalogue, cover. The same cover stands on the homepage | 1:1 | 2400 x 2400 | No |
+| HC-21 | `cobalamin.jpg` | Catalogue, vitamins. Products, vitamins section. Vitamins page, top | 1:1 | 2400 x 2400 | No |
+| HC-22 | `research.draft.jpg` | Products, under development. Page of the products under development, top | 1:1 | 2400 x 2400 | Yes |
+| HC-23 | `drums.draft.jpg` | Catalogue, what stands behind each drum | 2:3, upright | 2400 x 3600 | Yes |
 
 No two pictures share a viewpoint: low row, close detail, straight on, centre line, from above, over a shoulder, through glass, from the side, macro, along a bench, looking down, looking up, against the sky, outside, from a distance, raking light, light from behind, flat lay, extreme macro. Keep it that way when you replace one.
 
@@ -292,7 +296,7 @@ Unstaged documentary photograph of a working pharmaceutical raw material plant, 
 
 | | |
 | --- | --- |
-| Page and section | Active ingredients, top |
+| Page and section | Steroids, top. Products, steroids section. Catalogue, page 7 |
 | File name | `powder.jpg` |
 | Shape | 1:1 |
 | Smallest size | 2400 x 2400 |
@@ -308,7 +312,7 @@ Close-up photograph of a real pharmaceutical material, full-frame camera with a 
 
 | | |
 | --- | --- |
-| Page and section | Intermediates, top. Development, top |
+| Page and section | Development, top |
 | File name | `solution.jpg` |
 | Shape | 1:1 |
 | Smallest size | 2400 x 2400 |
@@ -324,7 +328,7 @@ Close-up photograph of a real pharmaceutical material, full-frame camera with a 
 
 | | |
 | --- | --- |
-| Page and section | Mineral salts, top |
+| Page and section | On no page at present |
 | File name | `salt.jpg` |
 | Shape | 1:1 |
 | Smallest size | 2400 x 2400 |
@@ -350,6 +354,78 @@ Close-up photograph of a real pharmaceutical material, full-frame camera with a 
 
 ```text
 Close-up photograph of a real pharmaceutical material, full-frame camera with a macro lens, natural colour. Neutral white balance around 5000K, no colour cast. Palette of true white, brushed steel and dark navy grey. Real texture at every scale, fine film grain, gentle contrast, true blacks. A dense mass of small, clear, colourless crystals with flat faces and sharp edges, freshly washed and still slightly wet. Between them it is dark. A few larger crystals stand up from the rest. Camera: Macro lens at twice life size, f/8, focus-stacked, camera at 45 degrees. One soft light from the right, a weak one from behind. Composition: Square, with crystals from edge to edge and the largest one a little above the middle. The subject sits in the centre and the picture fills the whole square, up to the corners. No round frame, no white border. Avoid: text, letters, numbers, labels, logos, brand names, watermarks, posing people, faces looking at the camera, stock-photo smiles, blue tint, purple light, neon, glowing molecules, DNA, holograms, floating icons, lens flare, 3D render, illustration, plastic skin, extra fingers, warped pipes, melted metal, impossible machines, tablets, capsules, syringes, diamonds, jewellery, amethyst, ice cubes, rainbow colours, glow.
+```
+
+### HC-20. Crystals for the cover
+
+| | |
+| --- | --- |
+| Page and section | Catalogue, cover. The same cover stands on the homepage |
+| Catalogue page | 1 |
+| File name | `steroids.jpg` |
+| Shape | 1:1 |
+| Smallest size | 2400 x 2400 |
+| Composition | Subject right of the middle and a little low. The page shows it in a circle that runs off the right and lower edges, so the corners are never seen |
+| Light | One hard light from behind on the left, a weak soft one from the front |
+| Style | Macro photograph, focus-stacked, almost without colour |
+| Stand-in now | Crystals photograph HC-19 |
+
+```text
+Close-up photograph of a real pharmaceutical material, full-frame camera with a macro lens, natural colour. Neutral white balance around 5000K, no colour cast. Palette of true white, brushed steel and dark navy grey. Real texture at every scale, fine film grain, gentle contrast, true blacks. Long, clear, colourless blade-shaped crystals of a pharmaceutical steroid, freshly grown, crossing each other like fallen beams. Their edges are razor sharp and catch the light, the spaces between them are dark. One large crystal lies across the others. Camera: Macro lens at three times life size, f/8, focus-stacked, camera at 40 degrees. One hard light from behind on the left, a weak soft light from the front. Composition: Square, crystals from edge to edge. The large crystal lies a little right of and below the middle. The picture fills the whole square. No round frame, no white border. Avoid: text, letters, numbers, labels, logos, brand names, watermarks, posing people, faces looking at the camera, stock-photo smiles, blue tint, purple light, neon, glowing molecules, DNA, holograms, floating icons, lens flare, 3D render, illustration, plastic skin, extra fingers, warped pipes, melted metal, impossible machines, tablets, capsules, syringes, diamonds, jewellery, ice cubes, rainbow colours, glow.
+```
+
+### HC-21. Vitamin B12, dark red
+
+| | |
+| --- | --- |
+| Page and section | Catalogue, vitamins. Products, vitamins section. Vitamins page, top |
+| Catalogue page | 10 |
+| File name | `cobalamin.jpg` |
+| Shape | 1:1 |
+| Smallest size | 2400 x 2400 |
+| Composition | Crystals from edge to edge. The middle band must work alone, because the catalogue shows only that part, twice as wide as high |
+| Light | One soft light from behind, so thin crystals glow ruby and thick ones stay nearly black |
+| Style | Macro photograph, focus-stacked. The only strong colour in the catalogue |
+| Stand-in now | The same photograph as HC-19, tinted dark red |
+
+```text
+Close-up photograph of a real pharmaceutical material, full-frame camera with a macro lens, natural colour. Neutral white balance around 5000K, no colour cast. Palette of deep ruby red, dark wine red and black. Real texture at every scale, fine film grain, gentle contrast, true blacks. A dense mass of vitamin B12 crystals: small, dark red needles and prisms with flat, shiny faces. Thin crystals let ruby red light through, thick ones are nearly black. A little fine red powder lies between them. Camera: Macro lens at three times life size, f/8, focus-stacked, camera at 45 degrees. One soft light from behind, a very weak one from the front. Composition: Square, crystals from edge to edge, the largest exactly in the middle. A band across the middle, twice as wide as high, works as a picture of its own. No round frame, no white border. Avoid: text, letters, numbers, labels, logos, brand names, watermarks, posing people, faces looking at the camera, stock-photo smiles, blue tint, purple light, neon, glowing molecules, DNA, holograms, floating icons, lens flare, 3D render, illustration, plastic skin, extra fingers, warped pipes, melted metal, impossible machines, tablets, capsules, syringes, garnets, jewellery, blood, liquid, fruit, pink, glow.
+```
+
+### HC-22. A product that is not ready yet
+
+| | |
+| --- | --- |
+| Page and section | Products, under development. Page of the products under development, top |
+| Catalogue page | None. Page 9 has no picture, so that nobody takes these products for available |
+| File name | `research.draft.jpg` |
+| Shape | 1:1 |
+| Smallest size | 2400 x 2400 |
+| Composition | The glass vessel in the middle, working space around it. A wide cut of the middle must work too |
+| Light | Daylight from a window on the left |
+| Style | Documentary photograph, nobody posing |
+| Stand-in now | Laboratory bench HC-10 |
+
+```text
+Unstaged documentary photograph of a working quality control laboratory, full-frame camera, natural colour. Soft overcast daylight mixed with even white ceiling light, neutral white balance around 4800K, no blue or green cast. Palette of clean white, brushed steel and dark navy, with at most one small teal detail. Real surfaces: weld seams, brushed grain, faint water marks, slightly worn paint. Fine film grain, gentle contrast, true blacks. A small glass vessel with a double wall, half a litre, stands in a steel frame on a white bench. A slow glass stirrer turns a milky white suspension in which the first crystals have just formed. A thin temperature probe goes in from above. Beside it lie a closed grey notebook and a clean steel spatula. Nobody is there. Camera: 65mm lens at f/4, camera at the height of the vessel. Focus on the suspension. Daylight from a window on the left. Composition: Square. The vessel stands in the middle and fills two thirds of the height. A 16:10 cut of the middle must work too. Avoid: text, letters, numbers, labels, logos, brand names, watermarks, posing people, faces looking at the camera, stock-photo smiles, blue tint, purple light, neon, glowing molecules, DNA, holograms, floating icons, lens flare, 3D render, illustration, plastic skin, extra fingers, warped pipes, melted metal, impossible machines, tablets, capsules, syringes, coloured liquids, round flasks with bubbles, steam, chemistry-set clutter, readable display.
+```
+
+### HC-23. The sealed drum
+
+| | |
+| --- | --- |
+| Page and section | Catalogue, what stands behind each drum |
+| Catalogue page | 11 |
+| File name | `drums.draft.jpg` |
+| Shape | 2:3, upright |
+| Smallest size | 2400 x 3600 |
+| Composition | Person and nearest drum exactly in the middle third: the page shows only that strip, from top to bottom. On a phone it shows a wide band around the head and hands |
+| Light | Even white ceiling light with daylight from a door on the right |
+| Style | Documentary photograph, nobody posing |
+| Stand-in now | Two people in cleanroom suits HC-06 |
+
+```text
+Unstaged documentary photograph of a working pharmaceutical raw material plant, full-frame camera, natural colour. Soft overcast daylight mixed with even white ceiling light, neutral white balance around 4800K, no blue or green cast. Palette of clean white, brushed steel and dark navy, with at most one small teal detail. Real surfaces: weld seams, brushed grain, faint water marks, slightly worn paint. Fine film grain, gentle contrast, true blacks. One person in a white cleanroom suit, hood, mask and clear goggles stands behind a closed white fibre drum with a steel ring and presses down the lever that locks the lid. More closed drums stand in a straight row behind, out of focus. The drums are plain, with an empty white label. Camera: 70mm lens at f/4, eye level, from three metres. Focus on the gloves and the steel ring. Even white ceiling light, daylight from a door on the right. Composition: Vertical 2:3. Head, hands and drum lie one under the other, exactly in the middle third of the width. The head is a quarter of the way down. Left and right of it are only wall and other drums. Avoid: text, letters, numbers, labels, logos, brand names, watermarks, posing people, faces looking at the camera, stock-photo smiles, blue tint, purple light, neon, glowing molecules, DNA, holograms, floating icons, lens flare, 3D render, illustration, plastic skin, extra fingers, warped pipes, melted metal, impossible machines, tablets, capsules, syringes, printed labels, hazard signs, blue plastic barrels, oil drums, forklift, thumbs up.
 ```
 
 ## Not pictures, but still needed

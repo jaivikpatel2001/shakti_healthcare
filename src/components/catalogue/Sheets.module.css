@@ -1,0 +1,624 @@
+/*
+ * The pages of the catalogue. One unit, --u, is a 794th of the page width, which is one pixel of an A4 sheet on paper. So the same page
+ * works in the book, on the homepage as a small cover, and in the PDF. A phone gets a taller page: there --u is a 390th of the width,
+ * which makes everything about twice as large, and the rules at the end of this file give each page less to carry.
+ */
+.sheet {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 210 / 297;
+  background: var(--floor);
+  color: var(--ink);
+  print-color-adjust: exact;
+}
+.inside {
+  --u: calc(100cqw / 794);
+  --side: calc(62 * var(--u));
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(64 * var(--u)) var(--side) calc(92 * var(--u));
+  font-size: calc(18.5 * var(--u));
+  line-height: 1.5;
+}
+.inside :where(h2, .name) {
+  font-family: var(--font-plate);
+  font-size: calc(56 * var(--u));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.inside h3,
+.inside dt {
+  font-family: var(--font-plate);
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.inside :where(p:not(.name), dd) {
+  color: var(--muted);
+}
+.logo {
+  width: calc(236 * var(--u));
+  height: auto;
+}
+.picture {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: var(--steel);
+}
+.picture img {
+  object-fit: cover;
+}
+.foot {
+  position: absolute;
+  inset: auto var(--side) calc(38 * var(--u));
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  font-size: calc(15 * var(--u));
+  color: var(--muted);
+}
+.foot span:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+.foot[data-left] {
+  flex-direction: row;
+}
+
+/* A name, a line of text and a fact, ruled like the label of a drum. */
+.lines > div {
+  display: grid;
+  grid-template-columns: 1fr auto calc(110 * var(--u));
+  align-items: baseline;
+  gap: calc(24 * var(--u));
+  padding-block: calc(12 * var(--u));
+  border-top: 1px solid var(--steel);
+}
+.lines dd:last-child {
+  text-align: right;
+}
+
+/* 1 */
+.cover .name {
+  margin-top: calc(74 * var(--u));
+  font-size: calc(124 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.cover .under {
+  max-width: calc(330 * var(--u));
+  margin-top: calc(34 * var(--u));
+  font-size: calc(23 * var(--u));
+  line-height: 1.35;
+}
+.lens {
+  position: absolute;
+  left: calc(190 * var(--u));
+  top: calc(470 * var(--u));
+  width: calc(860 * var(--u));
+  height: calc(860 * var(--u));
+  border-radius: 50%;
+}
+.cover .edition {
+  position: absolute;
+  left: var(--side);
+  bottom: calc(56 * var(--u));
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* 2 */
+.top {
+  height: calc(440 * var(--u));
+  margin: calc(-64 * var(--u)) calc(-1 * var(--side)) calc(54 * var(--u));
+  border-bottom-right-radius: calc(150 * var(--u));
+}
+.about > p {
+  max-width: calc(580 * var(--u));
+  margin-top: calc(20 * var(--u));
+}
+.about > h3 {
+  margin: auto 0 calc(12 * var(--u));
+}
+
+/* 3 */
+.making ol {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: calc(46 * var(--u));
+}
+/* The pipe the batch runs down. */
+.making ol::before {
+  content: "";
+  position: absolute;
+  inset: calc(40 * var(--u)) auto calc(40 * var(--u)) calc(45 * var(--u));
+  width: calc(10 * var(--u));
+  background: var(--pipe);
+}
+.making li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(100 * var(--u)) calc(170 * var(--u)) 1fr;
+  align-items: center;
+  gap: calc(24 * var(--u));
+}
+.view {
+  width: calc(100 * var(--u));
+  height: calc(100 * var(--u));
+  border: calc(6 * var(--u)) solid var(--floor);
+  border-radius: 50%;
+}
+
+/* 4 */
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(300 * var(--u));
+  height: calc(330 * var(--u));
+  border-bottom-left-radius: calc(130 * var(--u));
+}
+.quality h2 {
+  max-width: calc(380 * var(--u));
+}
+.quality h2 + p {
+  max-width: calc(380 * var(--u));
+  margin-top: calc(22 * var(--u));
+}
+.gates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u)) calc(40 * var(--u));
+  margin-top: auto;
+}
+.gates p {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.gates b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.quality > h3 {
+  margin: auto 0 calc(12 * var(--u));
+}
+.quality .lines > div {
+  grid-template-columns: calc(70 * var(--u)) 1fr calc(120 * var(--u));
+  padding-block: calc(7 * var(--u));
+}
+
+/* 5 */
+.rings {
+  width: calc(560 * var(--u));
+  height: auto;
+  margin: calc(36 * var(--u)) auto calc(40 * var(--u));
+  overflow: visible;
+}
+.rings path {
+  fill: none;
+  stroke: var(--pipe);
+  stroke-width: 9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rings text {
+  fill: var(--ink);
+  font-family: var(--font-plate);
+  font-size: 46px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.rings4 > p {
+  max-width: calc(610 * var(--u));
+  margin-bottom: calc(14 * var(--u));
+}
+.rings4 > h3 {
+  margin: auto 0 calc(12 * var(--u));
+}
+.rings4 .lines > div {
+  grid-template-columns: calc(210 * var(--u)) 1fr;
+  padding-block: calc(7 * var(--u));
+}
+.rings4 .lines dd {
+  text-align: left;
+}
+
+/* 6 to 10 */
+.list header p {
+  max-width: calc(520 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+.table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: calc(26 * var(--u));
+  text-align: left;
+}
+.table tbody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.table tr {
+  display: grid;
+  grid-template-columns: 1fr calc(166 * var(--u)) calc(126 * var(--u));
+  align-items: center;
+  column-gap: calc(12 * var(--u));
+}
+.table thead tr {
+  padding-bottom: calc(8 * var(--u));
+  border-bottom: calc(2 * var(--u)) solid var(--ink);
+}
+.table thead th {
+  font-size: calc(16 * var(--u));
+  font-weight: 500;
+  color: var(--muted);
+}
+.table tbody tr {
+  flex: 1;
+  border-bottom: 1px solid var(--steel);
+}
+.table tbody th {
+  font-family: var(--font-plate);
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.table td {
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.table small {
+  display: block;
+  font-size: calc(15 * var(--u));
+  color: var(--muted);
+}
+.note {
+  margin-top: calc(14 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+.band {
+  height: calc(210 * var(--u));
+  margin: calc(-64 * var(--u)) calc(-1 * var(--side)) 0;
+  border-bottom-left-radius: calc(110 * var(--u));
+}
+.inside .again {
+  font-size: calc(30 * var(--u));
+}
+
+/* Nothing on this page may look like the pages before it: an orange label, as on a drum under test, and broken lines. */
+.inside .tag {
+  max-width: none;
+  margin: calc(-64 * var(--u)) calc(-1 * var(--side)) calc(48 * var(--u));
+  padding: calc(18 * var(--u)) var(--side);
+  background: #f4a45c;
+  font-family: var(--font-plate);
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  color: #10263a;
+}
+.developing .table thead tr {
+  border-bottom-style: dashed;
+}
+.developing .table tbody tr {
+  border-bottom: calc(1.5 * var(--u)) dashed var(--control);
+}
+
+.vitamins .table tbody th {
+  font-size: calc(28 * var(--u));
+}
+
+/* 11 */
+.side {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(340 * var(--u));
+  border-bottom-left-radius: calc(150 * var(--u));
+}
+.promise {
+  padding-right: calc(390 * var(--u));
+}
+.promise .foot {
+  right: calc(390 * var(--u));
+}
+.promise h2 {
+  font-size: calc(48 * var(--u));
+}
+.promise dl {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin-top: calc(24 * var(--u));
+}
+.promise dd {
+  margin-top: calc(6 * var(--u));
+}
+
+/* 12 */
+.back {
+  background: var(--floor);
+}
+.back h2 {
+  margin-top: auto;
+  font-size: calc(84 * var(--u));
+  line-height: 0.95;
+}
+.back h2 + p {
+  margin: calc(24 * var(--u)) 0 calc(60 * var(--u));
+  font-size: calc(23 * var(--u));
+}
+.back dl > div {
+  padding-block: calc(16 * var(--u));
+  border-top: 1px solid var(--steel);
+}
+.back dt {
+  font-family: inherit;
+  font-size: calc(17 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.back dd {
+  font-family: var(--font-plate);
+  font-size: calc(32 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.back .small {
+  margin-top: calc(40 * var(--u));
+  font-size: calc(16 * var(--u));
+}
+
+/* On paper, headings keep the space at the end of a line: the bookmarks of the PDF are made from them. */
+@media print {
+  .inside :is(h1, h2) {
+    white-space: break-spaces;
+  }
+}
+
+/* ---------- A phone ---------- */
+@container (aspect-ratio < 0.68) {
+  .inside {
+    --u: calc(100cqw / 390);
+    --side: calc(22 * var(--u));
+    padding: calc(24 * var(--u)) var(--side) calc(40 * var(--u));
+    font-size: calc(14 * var(--u));
+    line-height: 1.42;
+  }
+  .inside :where(h2, .name) {
+    font-size: calc(28 * var(--u));
+  }
+  .inside h3,
+  .inside dt {
+    font-size: calc(16 * var(--u));
+  }
+  .foot {
+    bottom: calc(14 * var(--u));
+    font-size: calc(11.5 * var(--u));
+  }
+  .logo {
+    width: calc(150 * var(--u));
+  }
+  .lines > div {
+    grid-template-columns: 1fr auto calc(56 * var(--u));
+    gap: calc(12 * var(--u));
+    padding-block: calc(8 * var(--u));
+  }
+
+  .cover .name {
+    margin-top: calc(32 * var(--u));
+    font-size: calc(62 * var(--u));
+  }
+  .cover .under {
+    max-width: calc(215 * var(--u));
+    margin-top: calc(14 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+  .lens {
+    left: calc(84 * var(--u));
+    top: calc(276 * var(--u));
+    width: calc(420 * var(--u));
+    height: calc(420 * var(--u));
+  }
+  .cover .edition {
+    inset: calc(34 * var(--u)) var(--side) auto auto;
+  }
+
+  .top {
+    height: calc(150 * var(--u));
+    margin: calc(-24 * var(--u)) calc(-1 * var(--side)) calc(22 * var(--u));
+    border-bottom-right-radius: calc(70 * var(--u));
+  }
+  .about > p {
+    margin-top: calc(10 * var(--u));
+  }
+  .about > h3 {
+    margin-bottom: calc(6 * var(--u));
+  }
+
+  .making ol {
+    margin-top: calc(14 * var(--u));
+  }
+  .making ol::before {
+    inset: calc(20 * var(--u)) auto calc(20 * var(--u)) calc(24 * var(--u));
+    width: calc(6 * var(--u));
+  }
+  .making li {
+    grid-template-columns: calc(54 * var(--u)) 1fr;
+    grid-template-rows: auto auto;
+    gap: 0 calc(12 * var(--u));
+  }
+  .making p {
+    font-size: calc(12.5 * var(--u));
+    line-height: 1.3;
+  }
+  .view {
+    grid-row: span 2;
+    width: calc(54 * var(--u));
+    height: calc(54 * var(--u));
+    border-width: calc(3 * var(--u));
+  }
+
+  .corner {
+    display: none;
+  }
+  .quality h2,
+  .quality h2 + p {
+    max-width: none;
+  }
+  .quality h2 + p {
+    margin-top: calc(10 * var(--u));
+  }
+  .gates {
+    gap: calc(12 * var(--u)) calc(18 * var(--u));
+  }
+  .gates p {
+    margin-top: calc(2 * var(--u));
+    font-size: calc(13 * var(--u));
+  }
+  .gates span {
+    display: none;
+  }
+  .quality > h3,
+  .rings4 > h3 {
+    margin-bottom: calc(6 * var(--u));
+  }
+  .quality .lines > div {
+    grid-template-columns: calc(40 * var(--u)) 1fr calc(80 * var(--u));
+    padding-block: calc(4.5 * var(--u));
+  }
+
+  .rings {
+    width: calc(230 * var(--u));
+    margin-block: calc(16 * var(--u));
+  }
+  .rings4 > p {
+    margin-bottom: calc(8 * var(--u));
+  }
+  .rings4 .lines > div {
+    grid-template-columns: calc(130 * var(--u)) 1fr;
+    padding-block: calc(4 * var(--u));
+    font-size: calc(12.5 * var(--u));
+    line-height: 1.3;
+  }
+  .rings4 .lines dt {
+    font-size: calc(14 * var(--u));
+  }
+
+  .list header p {
+    margin-top: calc(6 * var(--u));
+  }
+  .table {
+    margin-top: calc(8 * var(--u));
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody tr {
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    border-bottom: 0;
+    border-top: 1px solid var(--steel);
+  }
+  .table tbody th {
+    grid-column: 1 / -1;
+    font-size: calc(15.5 * var(--u));
+  }
+  .table td {
+    font-size: calc(12.5 * var(--u));
+  }
+  .table small {
+    display: inline;
+    font-size: inherit;
+  }
+  .note {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(11.5 * var(--u));
+    line-height: 1.3;
+  }
+  .band {
+    height: calc(74 * var(--u));
+    margin-top: calc(-24 * var(--u));
+    border-bottom-left-radius: calc(44 * var(--u));
+  }
+  .inside .again {
+    font-size: calc(20 * var(--u));
+  }
+  .inside .tag {
+    margin: calc(-24 * var(--u)) calc(-1 * var(--side)) calc(14 * var(--u));
+    padding-block: calc(8 * var(--u));
+    font-size: calc(14 * var(--u));
+  }
+  .developing h2 {
+    font-size: calc(21 * var(--u));
+  }
+  .developing .table tbody tr {
+    border-bottom: 0;
+    border-top: 1px dashed var(--control);
+  }
+  .vitamins .table tbody th {
+    font-size: calc(19 * var(--u));
+  }
+
+  .side {
+    inset: 0 0 auto;
+    width: auto;
+    height: calc(150 * var(--u));
+    border-bottom-left-radius: calc(70 * var(--u));
+  }
+  .side img {
+    object-position: 50% 22%;
+  }
+  .promise {
+    padding-top: calc(170 * var(--u));
+    padding-right: var(--side);
+  }
+  .promise .foot {
+    right: var(--side);
+  }
+  .promise h2 {
+    font-size: calc(28 * var(--u));
+  }
+  .promise dl {
+    margin-top: calc(6 * var(--u));
+  }
+  .promise dd {
+    margin-top: calc(1 * var(--u));
+    font-size: calc(13.5 * var(--u));
+  }
+
+  .back h2 {
+    font-size: calc(46 * var(--u));
+  }
+  .back h2 + p {
+    margin: calc(12 * var(--u)) 0 calc(26 * var(--u));
+    font-size: calc(15.5 * var(--u));
+  }
+  .back dl > div {
+    padding-block: calc(9 * var(--u));
+  }
+  .back dt {
+    font-size: calc(13 * var(--u));
+  }
+  .back dd {
+    font-size: calc(21 * var(--u));
+  }
+  .back .small {
+    margin-top: calc(18 * var(--u));
+    font-size: calc(12 * var(--u));
+  }
+}

@@ -10,6 +10,7 @@ const ADDRESSES: Record<Page, string> = {
   manufacturing: "/manufacturing",
   infrastructure: "/infrastructure",
   products: "/products",
+  productCatalogue: "/product-catalogue",
   quality: "/quality",
   compliance: "/compliance",
   development: "/development",

@@ -67,8 +67,9 @@ Crystal colours are never picked by hand. `src/components/scope/colours.ts` calc
 | Plant walk | Four rooms, each opening through the window | `Walk` |
 | X-ray test | Two drums, one wrong | `Diffraction` |
 | Stickers, status list | Quarantine, under test, approved, rejected | `Stickers`, `StatusList` |
-| Drum label | A product in a list, with its crystals | `DrumLabel` |
-| Material index | Product names with a lens | `MaterialIndex` |
+| Product label | A product in a list. An orange strip and a dashed edge mean under development | `ProductLabel` |
+| Standing catalogue | Cover of the catalogue beside the three sections, on the homepage | `PortfolioTeaser` |
+| Catalogue | A book to turn | `Reader`, `Sheets` |
 | Figures, nameplate | The plant's own numbers | `Figures`, `Nameplate` |
 | Scale drawing | Three vessels at one scale | `ScaleDrawing` |
 

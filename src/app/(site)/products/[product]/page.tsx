@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { lookOf, stillOf } from "@/components/scope/materials";
-import { Microscope } from "@/components/scope/Microscope";
+import { Cas, ProductLabel } from "@/components/plant/ProductLabel";
 import { Closing } from "@/components/ui/Closing";
 import { Formula } from "@/components/ui/Formula";
 import { PageHead } from "@/components/ui/PageHead";
-import { families, findProduct, packing, products } from "@/content/products";
+import { covers } from "@/content/photos";
+import { families, findProduct, inFamily, meets, parentOf, products, standards, type Standard } from "@/content/products";
 import { pageMeta } from "@/lib/meta";
 import { isPageEnabled } from "@/lib/pages";
 import { JsonLd, productSchema } from "@/lib/schema";
@@ -20,7 +20,10 @@ export const generateStaticParams = () => products.map(({ id }) => ({ product: i
 
 export async function generateMetadata({ params }: Props) {
   const product = findProduct((await params).product);
-  return product ? pageMeta(`${product.name}, CAS ${product.cas}`, `${product.name}: ${product.use.toLowerCase()}. ${product.text}`, `/products/${product.id}`) : {};
+  if (!product) return {};
+  const { id, name, cas, check, pharmacopoeia, formula, family } = product;
+  const status = family === "steroids-under-development" ? "Under development, not available yet." : "Manufactured by Shakti Healthcare.";
+  return pageMeta(check ? name : `${name}, CAS ${cas}`, `${name}: ${pharmacopoeia.replaceAll("/", ", ")}, formula ${formula}. ${status}`, `/products/${id}`);
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -28,115 +31,86 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
   if (!isPageEnabled(`/products/${product.id}`)) return <ComingSoon name="product" />;
 
-  const { name, alias, family, cas, formula, weight, use, text, route, tests } = product;
-  const enquiry = encodeURIComponent(`${name}, CAS ${cas}`);
-  const leadsTo = products.filter((other) => other.route.from.includes(name));
+  const { id, name, cas, check, family, formula, weight, pharmacopoeia } = product;
+  const developing = family === "steroids-under-development";
+  const enquiry = encodeURIComponent(check ? name : `${name}, CAS ${cas}`);
+  // The same molecule with another ester or salt, in any group. Without one, its neighbours on the list.
+  const forms = products.filter((other) => other.id !== id && parentOf(other) === parentOf(product));
+  const group = inFamily(family);
+  const at = group.indexOf(product);
+  const near = forms.length ? forms : [...group, ...group].slice(at + 1, at + 4);
 
   return (
     <>
       <JsonLd data={productSchema(product)} />
-      <PageHead title={name} lead={`${use}.`} photo={{ id: product.id, src: stillOf(product.id), alt: `Crystals of the kind ${name} forms, drawn by computer` }} trail={[{ name: "Products", href: "/products" }, { name: families[family].name, href: `/products/family/${family}` }]}>
+      <PageHead
+        title={name}
+        lead={developing ? "We are still developing this product. It is not available yet." : `Listed for ${pharmacopoeia === "IH" ? "our in-house specification" : pharmacopoeia.replaceAll("/", ", ")}.`}
+        photo={covers[family]}
+        trail={[{ name: "Products", href: "/products" }, { name: families[family].name, href: `/products/family/${family}` }]}
+      >
         <Link href={`/contact?product=${enquiry}`} className="btn btn-primary">
-          Ask about this material
+          Ask about this product
         </Link>
-        <Link href={`/contact?about=documents&product=${enquiry}`} className="btn btn-line">
-          Ask for documents
-        </Link>
+        {!developing && (
+          <Link href={`/contact?about=documents&product=${enquiry}`} className="btn btn-line">
+            Ask for documents
+          </Link>
+        )}
       </PageHead>
 
       <section className="section wrap grid items-start gap-x-16 gap-y-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="title">What it is</h2>
-          <p className="lead mt-5">{text}</p>
-          <h3 className="subhead mt-12">What the laboratory tests</h3>
-          <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
-            {tests.map((test) => (
-              <li key={test} className="border-t border-steel py-3">
-                {test}
-              </li>
-            ))}
-          </ul>
-          <p className="small mt-4 text-muted">Typical tests for this material. Your specification decides the limits.</p>
-        </div>
-
-        <div className="card lg:col-span-5">
-          <p className="border-b border-steel px-7 py-4 font-plate text-lg font-semibold">{families[family].one}</p>
-          <dl className="px-7 pb-5 pt-1">
-            {[
-              ["CAS number", cas],
-              ["Formula", <Formula key="f">{formula}</Formula>],
-              ["Molecular weight", `${weight} g/mol`],
-              ...(alias ? [["Also called", alias]] : []),
-              ...packing,
-            ].map(([label, value]) => (
-              <div key={String(label)} className="border-b border-steel py-3.5 last:border-0">
+        <div className={`card lg:col-span-6 ${developing ? "is-developing" : ""}`}>
+          {developing && <p className="strip">Under development. Not available yet.</p>}
+          <dl className="px-7 py-4">
+            {(
+              [
+                ["CAS number", <Cas key="cas" product={product} />],
+                ["Pharmacopoeia", pharmacopoeia],
+                ["Category", families[family].name],
+                ["Status", families[family].status],
+                ["Formula", <Formula key="formula">{formula}</Formula>],
+                ["Molecular weight", `${weight} g/mol`],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label} className="border-b border-steel py-3.5 last:border-0 sm:grid sm:grid-cols-[11rem_1fr] sm:items-baseline">
                 <dt className="small text-muted">{label}</dt>
-                <dd className="font-medium">{value}</dd>
+                <dd className="text-lg font-medium">{value}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </section>
 
-      <section className="overflow-hidden bg-panel">
-        <div className="wrap section">
-          <Microscope view={lookOf(product.id)} still={stillOf(product.id)} label={`Crystals of the kind ${name} forms, between crossed filters`} className="bench">
-            <h2 className="title">Put it under the microscope</h2>
-            <p className="lead mt-6 text-muted">Between two crossed filters, a crystal shows its thickness as colour. Turn the filter and each crystal goes dark in its own moment, because each one lies differently.</p>
-            <p className="small mt-4 text-muted">Drawn live by your own device to show a typical crystal shape. It is not a photograph of a batch.</p>
-          </Microscope>
-        </div>
-      </section>
-
-      <section>
-        <div className="wrap section">
-          <h2 className="title">How it is made</h2>
-          <ol className="mt-10 grid items-stretch gap-y-1 lg:grid-cols-[1fr_auto_1fr]">
-            <li className="rounded-tl-[2.75rem] bg-panel p-7">
-              <p className="small text-muted">Goes in</p>
-              <ul className="mt-1 text-lg font-medium">
-                {route.from.map((material) => {
-                  const own = products.find((other) => other.name === material);
-                  return (
-                    <li key={material} className="py-0.5">
-                      {own ? (
-                        <Link href={`/products/${own.id}`} className="link">
-                          {material}
-                        </Link>
-                      ) : (
-                        material
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-            <li className="relative flex sm:min-w-72 items-center justify-center px-8 py-6 text-center max-lg:before:absolute max-lg:before:inset-y-0 max-lg:before:left-6 max-lg:before:w-3 max-lg:before:bg-pipe lg:before:absolute lg:before:inset-x-0 lg:before:top-1/2 lg:before:h-3 lg:before:-translate-y-1/2 lg:before:bg-pipe">
-              <span className="relative bg-floor px-4 py-2 font-plate text-xl font-semibold">{route.step}</span>
-            </li>
-            <li className="rounded-br-[2.75rem] bg-ink p-7 text-floor">
-              <p className="small">Comes out</p>
-              <p className="mt-1 text-lg font-semibold">{name}</p>
-            </li>
-          </ol>
-          <div className="mt-8 grid gap-x-16 gap-y-4 lg:grid-cols-2">
-            <p className="text-lg">{route.watch}</p>
-            <p className="text-muted">This is the textbook route, shown to explain the chemistry. The full process description is part of the documents you can ask for.</p>
-          </div>
-          {leadsTo.length > 0 && (
-            <p className="mt-8 border-t border-steel pt-6">
-              Goes into{" "}
-              {leadsTo.map(({ id, name: next }) => (
-                <Link key={id} href={`/products/${id}`} className="link font-medium">
-                  {next}
-                </Link>
+        <div className="lg:col-span-6">
+          <h2 className="title">{developing ? "Planned for" : "Listed for"}</h2>
+          <ul className="mt-6">
+            {(Object.keys(standards) as Standard[])
+              .filter((standard) => meets(product, standard))
+              .map((standard) => (
+                <li key={standard} className="grid grid-cols-[5rem_1fr] items-baseline border-t border-steel py-3.5">
+                  <span className="font-plate text-lg font-semibold">{standard}</span>
+                  <span className="text-muted">{standards[standard]}</span>
+                </li>
               ))}
-            </p>
-          )}
+          </ul>
+          <p className="small mt-4 text-muted">Tell us which one you need, and any limits of your own.{check && " We are checking the CAS number of this product. It stands here as our list prints it."} Formula and molecular weight come from PubChem.</p>
         </div>
       </section>
 
-      <Closing title="See the line it runs on" text="From weighing to packing, in seven steps." href="/manufacturing" label="How a batch is made" second={{ href: "/products", label: "All materials" }} />
+      <section className="bg-panel">
+        <div className="wrap section">
+          <h2 className="title">{forms.length ? `Other forms of ${parentOf(product).toLowerCase()}` : "Next on the list"}</h2>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {near.map((other) => (
+              <li key={other.id} className="*:h-full">
+                <ProductLabel product={other} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Closing title="See the line it runs on" text="From weighing to packing, in seven steps." href="/manufacturing" label="How a batch is made" second={{ href: "/products", label: "All products" }} />
     </>
   );
 }

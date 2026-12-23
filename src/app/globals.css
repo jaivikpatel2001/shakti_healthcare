@@ -244,6 +244,65 @@
     border-bottom-right-radius: 2.75rem;
   }
 
+  /* A product as the label on its drum: plant/ProductLabel.tsx. */
+  .product-label {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--steel);
+    border-bottom-right-radius: 2.75rem;
+    background: var(--floor);
+    transition: border-color 150ms;
+  }
+  .product-label:hover {
+    border-color: var(--action);
+  }
+  .product-label.is-developing {
+    border: 1.5px dashed var(--control);
+  }
+  /* The orange of a drum under test (content/quality.ts). It means: do not order this yet. */
+  .is-developing > .strip {
+    padding: 0.375rem 1.25rem;
+    background: #f4a45c;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #10263a;
+  }
+  .card.is-developing > .strip {
+    padding-inline: 1.75rem;
+  }
+  /* Vitamin B12 is a red crystal. */
+  .product-label.is-red {
+    border-left: 0.625rem solid #8e1a33;
+  }
+
+  /* The catalogue on the homepage: its cover, with the cut edge of the pages behind it. It opens a little under the pointer. */
+  .standing-book {
+    display: block;
+    width: min(100%, 27rem);
+    margin-inline: auto;
+    perspective: 1600px;
+    filter: drop-shadow(0 1.75rem 2rem rgb(16 38 58 / 0.24));
+  }
+  .standing-book > span {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .standing-book > span::before {
+    content: "";
+    position: absolute;
+    inset: 4px -7px 4px auto;
+    width: 60%;
+    background: repeating-linear-gradient(to right, #fff 0 1px, #b9c6ce 1px 2px);
+  }
+  .standing-book article {
+    transform-origin: 0 50%;
+    transition: transform 700ms var(--ease);
+    box-shadow: inset 1px 0 0 rgb(16 38 58 / 0.12);
+  }
+  .standing-book:is(:hover, :focus-visible) article {
+    transform: rotateY(-16deg);
+  }
+
   /* ---------- The pointer, see interactions/Cursor.tsx ---------- */
   html[data-pointer="drawn"],
   html[data-pointer="drawn"] * {
@@ -437,6 +496,20 @@
   /* The offline page keeps only the logo: every other page would fail to load. Next hides earlier pages with inline styles, so skip those. */
   html:has([data-offline]:not([style*="none"])) .needs-network {
     display: none !important;
+  }
+
+  /* The catalogue takes the whole window (components/catalogue/Reader.tsx), and the whole sheet when it is printed. */
+  html:has([data-reader]:not([style*="none"])) :is(body > header, body > footer, .dock, .shortcuts) {
+    display: none !important;
+  }
+  @media print {
+    html:has([data-reader]:not([style*="none"])) body > :not(main) {
+      display: none !important;
+    }
+    /* All of it, or the change of paper after the last page adds an empty sheet. The paper itself: Reader.module.css. */
+    html:has([data-reader]:not([style*="none"])) {
+      page: catalogue;
+    }
   }
 
   /* Shown by the script in layout.tsx on every load. The delayed animation is the 3 second limit, whatever JavaScript does. */

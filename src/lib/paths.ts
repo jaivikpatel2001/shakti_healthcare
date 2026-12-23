@@ -9,6 +9,7 @@ export const paths = [
   "/products",
   ...Object.keys(families).map((id) => `/products/family/${id}`),
   ...products.map(({ id }) => `/products/${id}`),
+  "/product-catalogue",
   "/quality",
   "/compliance",
   "/development",

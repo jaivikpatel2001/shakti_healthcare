@@ -25,15 +25,25 @@ const list = {
   solution: ["HC-17", "1643625818238-2169a1a029dd", "Gloved hand pouring a clear liquid into a beaker"],
   salt: ["HC-18", "1763974463967-647601c65961", "White powder and clear crystals on two steel scoops"],
   crystals: ["HC-19", "1634445255355-c2e3cdb11986", "Mass of clear crystals, close up"],
+  // These four came with the product catalogue. Until each one is there, the photograph named in the middle stands in.
+  steroids: ["HC-20", "crystals", "Mass of clear crystals, close up"],
+  cobalamin: ["HC-21", "salt", "Dark red crystals, close up"],
+  research: ["HC-22", "bench", "Laboratory bench with a glass reactor and a balance"],
+  drums: ["HC-23", "gowned", "Two people in cleanroom suits check a clipboard beside a machine"],
 } as const;
 type Name = keyof typeof list;
 
 /** Pictures found in public/images/photos when the site was built, see next.config.ts. */
 const own: Record<string, string> = JSON.parse(process.env.OWN_PHOTOS || "{}");
 
-export const photos = Object.fromEntries(
-  Object.entries(list).map(([name, [id, unsplash, alt]]) => [name, { id, alt, src: own[name] ?? `https://images.unsplash.com/photo-${unsplash}${unsplash.includes("?") ? "&" : "?"}w=2000&q=75&fm=jpg&fit=max` }]),
-) as Record<Name, Photo>;
+const source = (name: string): string => {
+  const [, standIn] = list[name as Name];
+  if (own[name]) return own[name];
+  if (standIn in list) return source(standIn);
+  return `https://images.unsplash.com/photo-${standIn}${standIn.includes("?") ? "&" : "?"}w=2000&q=75&fm=jpg&fit=max`;
+};
+
+export const photos = Object.fromEntries(Object.entries(list).map(([name, [id, , alt]]) => [name, { id, alt, src: source(name) }])) as Record<Name, Photo>;
 
 /** One picture for each product family, at the top of its page. */
-export const covers = { actives: photos.powder, intermediates: photos.solution, minerals: photos.salt };
+export const covers = { steroids: photos.powder, "steroids-under-development": photos.research, vitamins: photos.cobalamin };
