@@ -15,7 +15,7 @@ export const PortfolioTeaser = () => (
     </Link>
     <div className="lg:col-span-7">
       <h2 className="title">Explore our product portfolio</h2>
-      <p className="lead mt-6 max-w-xl text-muted">Every product we make, with its CAS number and pharmacopoeias. Turn the pages of the catalogue, or search the list.</p>
+      <p className="lead mt-6 max-w-xl text-muted">The products we make, and those we are still developing, with CAS numbers and pharmacopoeias. Turn the pages of the catalogue, or search the list.</p>
       <ul className="mt-10 border-b border-steel">
         {(Object.keys(families) as Family[]).map((family) => (
           <li key={family}>
