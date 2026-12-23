@@ -10,7 +10,7 @@ import "../globals.css";
 const display = Red_Hat_Display({ subsets: ["latin"], variable: "--font-display" });
 const text = Red_Hat_Text({ subsets: ["latin"], variable: "--font-text" });
 
-const title = `${opening.title.slice(0, -1)} | ${site.name}`;
+const title = `${(launchDate ? opening.title : opening.upgrade).slice(0, -1)} | ${site.name}`;
 const description = `${site.name} opens its new website${launchDate ? ` on ${launchDate}` : " soon"}. ${site.description}`;
 
 /** Never listed by search engines: it stands at the address of the homepage only until the opening. A shared link still gets its preview. */

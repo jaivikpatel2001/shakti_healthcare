@@ -2,8 +2,13 @@
 export const opening = {
   title: "Our new website is almost ready.",
   label: "Opens on",
-  /** Before a date is set. */
-  undated: "The opening date will be written here.",
+  /** While no date is set, the page says this instead of counting. The number is real, given by the client. */
+  phone: "+91 97696 13591",
+  upgrade: "We are upgrading our website.",
+  contact: "Need something from us meanwhile? Call or send a message.",
+  call: "Call",
+  message: "Message us",
+  undated: "Our new website opens",
   /** Four letters, spelled by the crystals while there is no date. */
   soon: "SOON",
   /** Shown on staging when /launch?seconds=10 is opened and no date is set. */

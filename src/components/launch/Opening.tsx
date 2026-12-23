@@ -218,8 +218,11 @@ export function Opening({ at, date, ceremony, rehearsal }: Props) {
   const enter = (event: MouseEvent) => setLeaving(!(event.metaKey || event.ctrlKey || event.shiftKey));
 
   const counting = stage === "count" || stage === "held";
+  /** Without a date there is nothing to count or to hear: the page says that the website is being upgraded, and how to reach us. */
+  const timed = Boolean(date || left);
+  const number = opening.phone.replaceAll(" ", "");
   return (
-    <main className={styles.scene} data-stage={counting ? "count" : stage} data-leaving={leaving || undefined}>
+    <main className={styles.scene} data-stage={counting ? "count" : stage} data-undated={!timed || undefined} data-leaving={leaving || undefined}>
       <canvas ref={scope} className={`font-plate ${styles.scope}`} aria-hidden />
       <div ref={glass} className={styles.glass} data-still={plain || undefined} aria-hidden>
         <svg viewBox="-190 -190 380 380">
@@ -229,28 +232,41 @@ export function Opening({ at, date, ceremony, rehearsal }: Props) {
 
       <header className={`wrap ${styles.top}`}>
         <Logo className="h-12 w-auto md:h-14" />
-        <button type="button" onClick={toggle} aria-pressed={loud} className={styles.sound}>
-          {loud ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
-          {loud ? "Sound is on" : "Turn on sound"}
-        </button>
+        {timed && (
+          <button type="button" onClick={toggle} aria-pressed={loud} className={styles.sound}>
+            {loud ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+            {loud ? "Sound is on" : "Turn on sound"}
+          </button>
+        )}
       </header>
 
       {counting && (
         <div className={`wrap ${styles.words}`}>
-          <h1 className="display max-w-[15ch]">{opening.title}</h1>
+          <h1 className="display max-w-[15ch]">{timed ? opening.title : opening.upgrade}</h1>
+          {!timed && (
+            <div>
+              <p className="lead max-w-sm">{opening.contact}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href={`tel:${number}`} className="btn btn-primary">{`${opening.call} ${opening.phone}`}</a>
+                <a href={`sms:${number}`} className="btn btn-line">
+                  {opening.message}
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       )}
       <div ref={slide} className={styles.slide} aria-hidden={!counting}>
         <div className={styles.label}>
           {stage === "held" ? opening.held : date ? <><span className="small">{opening.label}</span> {date}</> : left ? opening.rehearsal : opening.undated}
         </div>
-        <div role="timer" className={styles.cells} data-undated={!(left || date) || undefined}>
+        <div role="timer" className={styles.cells} data-undated={!timed || undefined}>
           {opening.units.map((unit, i) => (
             <div key={unit} className={styles.cell}>
               <span data-cell className={plain ? `font-plate ${styles.plain}` : styles.figure}>
                 {left ? two(left[i]) : date ? "" : opening.soon[i]}
               </span>
-              {(left || date) && <span>{unit}</span>}
+              {timed && <span>{unit}</span>}
             </div>
           ))}
         </div>

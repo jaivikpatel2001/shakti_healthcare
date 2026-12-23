@@ -106,9 +106,36 @@
   text-underline-offset: 0.3em;
 }
 .words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
   padding-top: clamp(0.75rem, 6svh, 4.5rem);
 }
+/* One word instead of four numbers needs less glass. The rest goes to the message above it. */
+.scene[data-undated] {
+  --h: 14rem;
+}
+@media (min-width: 64rem) {
+  .scene[data-undated] {
+    --h: clamp(13rem, 38svh, 24rem);
+  }
+}
 @media (max-height: 30rem) {
+  .scene[data-undated] {
+    --h: 9rem;
+  }
+  .words {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .words > div {
+    flex: none;
+  }
+  .words p {
+    display: none;
+  }
   .words h1 {
     max-width: none;
     font-size: 1.75rem;
@@ -173,6 +200,10 @@
 }
 .cells[data-undated] {
   grid-template-columns: repeat(4, 1fr);
+}
+/* Letters are wider than figures. */
+.cells[data-undated] .cell {
+  padding-inline: 9%;
 }
 @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
   .slide {

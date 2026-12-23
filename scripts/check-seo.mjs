@@ -2,7 +2,7 @@
 // readable structured data. Then checks that pages linked from the homepage but missing from the sitemap show only "coming soon",
 // and that unknown addresses answer 404. Run: npm run check:seo -- http://localhost:3000
 // Before the opening it checks something else: that no address shows anything but the launch page.
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const base = process.argv[2] ?? "http://localhost:3000";
 const problems = [];
@@ -15,7 +15,9 @@ if (!clock.open) {
   const html = await front.text();
   if (front.status !== 200 || !html.includes('role="status"')) problems.push("/: does not show the launch page");
   if (!/<meta name="robots" content="noindex/.test(html) || !front.headers.get("x-robots-tag")?.includes("noindex")) problems.push("/: not hidden from search engines");
-  if (/mailto:|tel:|wa\.me|SAMPLE/.test(html)) problems.push("/: shows contact details or samples");
+  // Only the client's own number, from src/content/launch.ts. Everything else about the company may still be a sample.
+  const own = readFileSync(new URL("../src/content/launch.ts", import.meta.url), "utf8").match(/phone: "(.+)"/)[1].replaceAll(" ", "");
+  if (/mailto:|wa\.me|SAMPLE/.test(html) || [...html.matchAll(/(?:tel|sms):([^"\\]+)/g)].some(([, number]) => number !== own)) problems.push("/: shows contact details or samples");
   const folders = readdirSync("src/app/(site)", { withFileTypes: true }).filter((entry) => entry.isDirectory());
   const closed = [...folders.map(({ name }) => `/${name}`), "/products/x", "/insights/x", "/products.rsc", "/sitemap.xml", "/nope"];
   for (const path of closed)
