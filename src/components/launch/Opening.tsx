@@ -248,7 +248,13 @@ export function Opening({ at, date, ceremony, rehearsal }: Props) {
               <p className="lead max-w-sm">{opening.contact}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href={`tel:${number}`} className="btn btn-primary">{`${opening.call} ${opening.phone}`}</a>
-                <a href={`sms:${number}`} className="btn btn-line">
+                <a
+                  href={`https://wa.me/${number.slice(1)}?text=${encodeURIComponent(opening.greeting)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${opening.message} (opens in a new tab)`}
+                  className="btn btn-line"
+                >
                   {opening.message}
                 </a>
               </div>

@@ -29,7 +29,7 @@ On Vercel, for **Production**, add:
 
 Then **deploy again**: settings are fixed when the site is built.
 
-`+05:30` is Indian time. A date without its offset stops the build, because every server would read it differently. **Without a date there is no countdown and the website stays closed.** The page then says that the website is being upgraded and shows the number to call or message: `phone` in [src/content/launch.ts](../src/content/launch.ts).
+`+05:30` is Indian time. A date without its offset stops the build, because every server would read it differently. **Without a date there is no countdown and the website stays closed.** The page then says that the website is being upgraded and shows the number to call or to write to on WhatsApp: `phone` in [src/content/launch.ts](../src/content/launch.ts).
 
 This website has its own date. The other Shakti website has another one, in its own Vercel project.
 

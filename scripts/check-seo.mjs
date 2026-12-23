@@ -16,8 +16,8 @@ if (!clock.open) {
   if (front.status !== 200 || !html.includes('role="status"')) problems.push("/: does not show the launch page");
   if (!/<meta name="robots" content="noindex/.test(html) || !front.headers.get("x-robots-tag")?.includes("noindex")) problems.push("/: not hidden from search engines");
   // Only the client's own number, from src/content/launch.ts. Everything else about the company may still be a sample.
-  const own = readFileSync(new URL("../src/content/launch.ts", import.meta.url), "utf8").match(/phone: "(.+)"/)[1].replaceAll(" ", "");
-  if (/mailto:|wa\.me|SAMPLE/.test(html) || [...html.matchAll(/(?:tel|sms):([^"\\]+)/g)].some(([, number]) => number !== own)) problems.push("/: shows contact details or samples");
+  const own = readFileSync(new URL("../src/content/launch.ts", import.meta.url), "utf8").match(/phone: "(.+)"/)[1].replace(/\D/g, "");
+  if (/mailto:|SAMPLE/.test(html) || [...html.matchAll(/(?:tel:|sms:|wa\.me\/)\+?([^"\\?]*)/g)].some(([, number]) => number !== own)) problems.push("/: shows contact details or samples");
   const folders = readdirSync("src/app/(site)", { withFileTypes: true }).filter((entry) => entry.isDirectory());
   const closed = [...folders.map(({ name }) => `/${name}`), "/products/x", "/insights/x", "/products.rsc", "/sitemap.xml", "/nope"];
   for (const path of closed)

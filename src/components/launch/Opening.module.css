@@ -122,7 +122,13 @@
     --h: clamp(13rem, 38svh, 24rem);
   }
 }
-@media (max-height: 30rem) {
+/* The heading takes three lines and the buttons two. */
+@media (max-width: 24rem) {
+  .scene[data-undated] {
+    --h: 11rem;
+  }
+}
+@media (min-width: 40rem) and (max-height: 30rem) {
   .scene[data-undated] {
     --h: 9rem;
   }

@@ -7,7 +7,9 @@ export const opening = {
   upgrade: "We are upgrading our website.",
   contact: "Need something from us meanwhile? Call or send a message.",
   call: "Call",
-  message: "Message us",
+  message: "WhatsApp us",
+  /** Both companies use one number, so the chat starts with the name of this one. */
+  greeting: "Hello Shakti Healthcare, ",
   undated: "Our new website opens",
   /** Four letters, spelled by the crystals while there is no date. */
   soon: "SOON",
