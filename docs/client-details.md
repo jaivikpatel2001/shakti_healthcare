@@ -1,46 +1,49 @@
 # What we need from you: Shakti Healthcare
 
-Your website is built and can be judged as a whole. To make that possible, we filled every open detail with a made-up one. This list shows each of them. Please send the real ones.
+Your website is built. So that you can judge it as a whole, we filled every open detail with a made-up one. This document lists each of them, with space for the real one.
 
-68 items. Prepared on 23 December 2026. A Word copy to type into: [client-details.docx](client-details.docx).
+72 details and 15 photographs. Prepared on 23 December 2026. A Word copy to type into: [Shakti-Healthcare-client-details.docx](Shakti-Healthcare-client-details.docx).
 
 - Write your answer in the last column, or write "correct" if the sample happens to be right.
 - Write "leave out" if something does not apply. We then remove it from the website.
-- You can send parts. A, B and the certificates help most, because they decide which pages can open.
+- Lines marked "first" are on the homepage, which opens before the other pages. Please send those first. The rest can follow in parts.
 - Numbers and certificates go live only with a paper or a name behind them.
 
 ## A. Company and contact
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| A1 | Legal name | Shakti Healthcare Private Limited | |
+| A1 (first) | Legal name | Shakti Healthcare Private Limited | |
 | A2 | Year founded | 2009 | |
 | A3 | Company registration number (CIN) | U00000GJ2009PTC000000 | |
-| A4 | Address of plant and office | Plot 24, Sample Industrial Estate, Ahmedabad 380000, Gujarat, India | |
-| A5 | Email for enquiries | enquiries@shaktihealthcare.example | |
-| A6 | Telephone | +91 79 0000 1234 | |
-| A7 | Office hours | Monday to Saturday, 9:30 to 18:30 | |
-| A8 | LinkedIn page, and any other | Links to linkedin.com only | |
-| A9 | Number of people | 180, on three shifts | |
+| A4 | Registered office if it is another address, and GSTIN if it should be shown | Not shown | |
+| A5 (first) | Address of plant and office | Plot 24, Sample Industrial Estate, Ahmedabad 380000, Gujarat, India | |
+| A6 (first) | Email for enquiries | enquiries@shaktihealthcare.example | |
+| A7 (first) | Telephone for the whole website | +91 97696 13591 on the upgrade page, a made-up number everywhere else | |
+| A8 | Office hours | Monday to Saturday, 9:30 to 18:30 | |
+| A9 | LinkedIn page, and any other | Links to linkedin.com only | |
+| A10 (first) | Number of people | 180, on three shifts | |
 
 ## B. Materials
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| B1 | Full list of what you make: name, CAS number, use | Nine samples: aspirin, metronidazole, diclofenac sodium, salicylic acid, 2-methyl-5-nitroimidazole, diclofenac lactam, calcium hydrogen phosphate, calcium carbonate, magnesium hydroxide | |
+| B1 (first) | Full list of what you make. Use the table below, or send an Excel list | Nine samples: aspirin, metronidazole, diclofenac sodium, salicylic acid, 2-methyl-5-nitroimidazole, diclofenac lactam, calcium hydrogen phosphate, calcium carbonate, magnesium hydroxide | |
 | B2 | Grade of each material | IP, BP, Ph. Eur. or USP | |
 | B3 | Pack of each material | 25 kg fibre drum, two liners | |
 | B4 | Storage and retest period of each material | Below 30 °C, dry and dark, 36 months | |
 | B5 | Are the three groups right? | Active ingredients, intermediates, mineral salts | |
 | B6 | A chemist's check of the material pages | Textbook chemistry, checked against PubChem | |
 
+The Word copy has a table to fill in: Name, CAS number, Group, Grade, Pack, Storage, retest.
+
 ## C. Plant
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| C1 | Number and size of reactors | 24 vessels, 250 to 10,000 litres | |
-| C2 | Total reactor volume | 120,000 litres | |
-| C3 | Output a year | 640 tonnes | |
+| C1 (first) | Number and size of reactors | 24 vessels, 250 to 10,000 litres | |
+| C2 (first) | Total reactor volume | 120,000 litres | |
+| C3 (first) | Output a year | 640 tonnes | |
 | C4 | What the vessels are made of | Glass-lined steel and stainless steel 316L | |
 | C5 | Temperature and pressure range | -20 to 180 °C, full vacuum to 6 bar | |
 | C6 | Clean area and its class | 1,200 m², ISO 14644-1 class 8 | |
@@ -55,18 +58,22 @@ Your website is built and can be judged as a whole. To make that possible, we fi
 
 ## D. Certificates and licences
 
-We delete every line you do not hold. Nothing may stay on the site without its paper.
+Please fill in what you hold and attach a copy of each paper. The website shows made-up numbers now. We delete every certificate you do not hold.
+
+| | Certificate or licence | Number | Issued by | Valid until |
+| --- | --- | --- | --- | --- |
+| D1 | Drug manufacturing licence | | | |
+| D2 | GMP certificate | | | |
+| D3 | ISO 9001 | | | |
+| D4 | ISO 14001 | | | |
+| D5 | ISO 45001 | | | |
+| D6 | Drug master files and CEPs | | | |
+| D7 | Environmental consent | | | |
+| D8 | Any other | | | |
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| D1 | Drug manufacturing licence: number, authority, valid until, copy | SAMPLE-0001 | |
-| D2 | GMP certificate: the same | SAMPLE-0002 | |
-| D3 | ISO 9001: the same | SAMPLE-0003 | |
-| D4 | ISO 14001: the same | SAMPLE-0004 | |
-| D5 | ISO 45001: the same | SAMPLE-0005 | |
-| D6 | Drug master files and CEPs | SAMPLE-0006 and SAMPLE-0007 | |
-| D7 | Environmental consent | SAMPLE-0008 | |
-| D8 | Which of the eight listed documents a customer may ask for | All eight | |
+| D9 (first) | Which of the eight listed documents a customer may ask for | All eight | |
 
 ## E. People
 
@@ -109,12 +116,31 @@ We delete every line you do not hold. Nothing may stay on the site without its p
 
 ## I. Pictures, voice and logo
 
+Please send photographs of your own site. The pictures there now are made by computer or taken from a photo library, and visitors would believe they show your plant. At least 3,000 pixels wide, wide format, without other companies' names in view.
+
+| | What it should show | Where it appears | Your file |
+| --- | --- | --- | --- |
+| I1 (first) | The row of steel reactors in the production hall | Homepage, Manufacturing | |
+| I2 (first) | Valves with handwheels, close up | Homepage | |
+| I3 | The closed round lid of a reactor | Infrastructure | |
+| I4 | An empty cleanroom corridor | Infrastructure | |
+| I5 (first) | The production hall from above, with two people at work in cleanroom suits | Homepage, Infrastructure | |
+| I6 (first) | Two people in cleanroom suits checking a record beside a machine | Homepage, Safety | |
+| I7 | A cleanroom seen through a window | Compliance, Infrastructure | |
+| I8 | Cleaning of a cleanroom wall | Safety | |
+| I9 (first) | An analyst weighing a sample | Homepage, Quality | |
+| I10 | The development bench with a glass reactor | Development | |
+| I11 (first) | Sample vials in a laboratory instrument | Homepage, Quality | |
+| I12 (first) | Pipes and valves of the utilities | Homepage, Infrastructure | |
+| I13 (first) | Pipework outdoors | Bottom of every page, Contact | |
+| I14 | The plant from outside | Company | |
+| I15 | Your team at a machine | Careers, Manufacturing | |
+
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| I1 | 19 photographs of your plant, laboratory, people and materials | Pictures made by computer. We have a shot list for your photographer | |
-| I2 | Signed permission from everyone who can be recognised | None | |
-| I3 | Voice recording of the welcome: "Welcome to Shakti Healthcare. We make the material medicines are made of." | A computer voice | |
-| I4 | Logo as a vector file (AI, SVG or PDF) | Redrawn from your JPG | |
+| I16 | Signed permission from everyone who can be recognised | None | |
+| I17 | Voice recording of the welcome: "Welcome to Shakti Healthcare. We make the material medicines are made of." | A computer voice | |
+| I18 | Logo as a vector file (AI, SVG or PDF) | Redrawn from your JPG | |
 
 ## J. Legal
 
@@ -123,16 +149,19 @@ We delete every line you do not hold. Nothing may stay on the site without its p
 | J1 | Who runs the website, for the privacy policy | The company named above, in force from 1 January 2027 | |
 | J2 | How long you keep enquiries, and who reads them | Three years, only the people who answer | |
 | J3 | Which courts decide | Ahmedabad | |
-| J4 | A lawyer's reading of the privacy policy and the terms | Drafted by us, not checked by a lawyer | |
+| J4 | Who answers questions about personal data: name and email | "Write to the address on the contact page" | |
+| J5 | A lawyer's reading of the privacy policy and the terms | Drafted by us, not checked by a lawyer | |
 
 ## K. Online
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| K1 | Web address (domain), and who holds the login | Not chosen | |
-| K2 | WhatsApp Business number | Empty. The button opens WhatsApp without a contact | |
-| K3 | Where enquiries should arrive | The form opens the visitor's own email program. Tell us if you want them sent straight to a mailbox | |
+| K1 (first) | Opening day and time of the website | Not set. The page says that the website is being upgraded | |
+| K2 (first) | WhatsApp number. Is +91 97696 13591 on WhatsApp? | None. The message button on the upgrade page writes an SMS | |
+| K3 (first) | Where enquiries should arrive | The form opens the visitor's own email program. Tell us if you want them sent straight to a mailbox | |
 | K4 | Google Analytics and Search Console, yes or no | Off | |
+| K5 | Who looks after the login and the yearly renewal of shaktihealthcare.com | The address works since 23 December 2026 | |
+| K6 | Paid hosting before the opening (Vercel Pro), and on whose account | Free plan, which is for non-commercial websites only | |
 
 ## For the developer
 

@@ -52,7 +52,7 @@ Open http://localhost:3000. On your own computer every page is open. No settings
 
 ## Documentation
 
-- [Client list](docs/client-details.md): every detail to replace, with a [Word copy](docs/client-details.docx) to send
+- [Client list](docs/client-details.md): every detail to replace, with a [Word copy](docs/Shakti-Healthcare-client-details.docx) to send
 - [Image prompts](docs/image-prompts.md): 18 of 19 pictures are made, HC-15 is still missing
 - [Design direction](docs/design-direction.md): the idea, the comparison with the sister website, references
 - [Architecture](docs/architecture.md): pages, folders and why they are arranged this way

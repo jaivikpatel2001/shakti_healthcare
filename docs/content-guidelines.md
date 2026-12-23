@@ -33,4 +33,4 @@
 
 ## What the company needs to send
 
-Send them [the client list](client-details.md), also as a [Word file](client-details.docx) they can type into. `npm run check:content` shows what is still open.
+Send them [the client list](client-details.md), also as a [Word file](Shakti-Healthcare-client-details.docx) they can type into. `npm run check:content` shows what is still open.
