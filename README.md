@@ -1,6 +1,6 @@
 # Shakti Healthcare website
 
-Corporate website for Shakti Healthcare, a manufacturer of pharmaceutical raw materials. The site speaks about making materials and nothing else. All pages are built, but only the homepage, the products and the product catalogue are open on staging; the others show "coming soon".
+Corporate website for Shakti Healthcare, a manufacturer of pharmaceutical raw materials. The site speaks about making materials and nothing else. All pages are built, and all of them are open on staging.
 
 Names, numbers, addresses, certificates and the product list are **samples** for the review. `npm run check:content` lists every one, and [this list](docs/client-details.md) asks the client for the real ones.
 

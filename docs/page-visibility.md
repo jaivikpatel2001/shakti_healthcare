@@ -7,7 +7,7 @@ home: true,      // open
 company: false,  // shows "coming soon"
 ```
 
-**Today the homepage, the products and the product catalogue are open.** On your own computer every page is always open.
+**Today every page is open.** On your own computer every page is always open.
 
 ## Open or close a page
 

@@ -12,19 +12,19 @@
 export const pageVisibility = {
   home: true, // false closes the whole website: every address then shows the launch page
 
-  manufacturing: false,
-  infrastructure: false,
+  manufacturing: true,
+  infrastructure: true,
   products: true, // the list and every product
   productCatalogue: true, // the catalogue you can turn the pages of, and its PDF
-  quality: false,
-  compliance: false,
-  development: false,
-  safetyEnvironment: false,
-  company: false, // about and leadership
-  careers: false,
-  insights: false, // the list and every article
-  contact: false,
+  quality: true,
+  compliance: true,
+  development: true,
+  safetyEnvironment: true,
+  company: true, // about and leadership
+  careers: true,
+  insights: true, // the list and every article
+  contact: true,
 
-  privacy: false,
-  terms: false,
+  privacy: true,
+  terms: true,
 } as const;
