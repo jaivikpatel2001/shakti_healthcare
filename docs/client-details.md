@@ -6,7 +6,7 @@ Your website is built. So that you can judge it as a whole, we filled every open
 
 - Write your answer in the last column, or write "correct" if the sample happens to be right.
 - Write "leave out" if something does not apply. We then remove it from the website.
-- Lines marked "first" are on the homepage, which opens before the other pages. Please send those first. The rest can follow in parts.
+- Lines marked "first" are on the homepage. Please send those first. The rest can follow in parts.
 - Numbers and certificates go live only with a paper or a name behind them.
 
 ## A. Company and contact
