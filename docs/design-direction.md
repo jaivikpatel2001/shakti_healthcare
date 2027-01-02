@@ -51,7 +51,7 @@ Both websites were opened next to each other and every feature was ticked off. "
 | Back to top | Yes | Yes, its ring shows how far you have read |
 | Smooth scrolling | Yes | Yes, only where the visitor allows motion |
 | Product search | Yes | Yes, in the menu, on the products page and on the 404 page |
-| Page for each product group | Five categories | Three families, and a page per material with its own crystals |
+| Page for each product group | Five categories | Five families, and a page per material with its own crystals |
 | Articles | Three | Three |
 | Careers page | Yes | Yes |
 | Document request | Yes | Yes, the list of documents is a form |

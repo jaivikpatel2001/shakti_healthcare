@@ -1,19 +1,26 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { pages } from "../src/content/catalogue";
 import { families, inFamily, matches, products, type Family } from "../src/content/products";
 import { formText } from "../src/lib/form-text";
 
-test("every product of the printed list is there, in its own section", () => {
-  assert.deepEqual((Object.keys(families) as Family[]).map((family) => inFamily(family).length), [31, 10, 5]);
-  assert.equal(new Set(products.map(({ id }) => id)).size, 46);
+test("every product of the two printed lists is there, in its own section", () => {
+  assert.deepEqual((Object.keys(families) as Family[]).map((family) => inFamily(family).length), [44, 40, 21, 14, 10]);
+  assert.equal(new Set(products.map(({ id }) => id)).size, 129);
+  for (const { id } of products) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
+test("the catalogue has a page for every group", () => {
+  for (const { short } of Object.values(families)) assert.ok((pages as string[]).includes(short), short);
 });
 
 test("products are found by name, CAS number and vitamin B12", () => {
   const find = (query: string) => products.filter((product) => matches(product, query)).map(({ id }) => id);
   assert.deepEqual(find("2152-44"), ["betamethasone-valerate"]);
   assert.deepEqual(find("deflaza"), ["deflazacort"]);
-  assert.equal(find("vitamin b12").length, 5);
+  assert.equal(find("vitamin b12").length, 8);
+  assert.deepEqual(find("vitamin c"), ["vitamin-c"]);
   assert.equal(find("").length, products.length);
   assert.deepEqual(find("nothing like this"), []);
 });

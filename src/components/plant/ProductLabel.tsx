@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { families, type Product } from "@/content/products";
+import { families, gradeOf, isB12, type Product } from "@/content/products";
 
 /** The CAS number as the company's list prints it, with a word when it still has to be checked. */
 export const Cas = ({ product: { cas, check } }: { product: Product }) => (
@@ -11,10 +11,10 @@ export const Cas = ({ product: { cas, check } }: { product: Product }) => (
 
 /** A product as the label on its drum. One under development carries the orange strip of a drum under test, and has no solid edge. */
 export const ProductLabel = ({ product }: { product: Product }) => {
-  const { id, name, pharmacopoeia, family } = product;
+  const { id, name, family } = product;
   const developing = family === "steroids-under-development";
   return (
-    <Link href={`/products/${id}`} className={`product-label group ${developing ? "is-developing" : ""} ${family === "vitamins" ? "is-red" : ""}`}>
+    <Link href={`/products/${id}`} className={`product-label group ${developing ? "is-developing" : ""} ${isB12(product) ? "is-red" : ""}`}>
       {developing && <span className="strip">{families[family].status}</span>}
       <span className="subhead block px-5 pt-5 group-hover:text-action">{name}</span>
       <span className="mt-auto grid grid-cols-2 gap-4 px-5 pb-5 pt-6">
@@ -26,7 +26,7 @@ export const ProductLabel = ({ product }: { product: Product }) => {
         </span>
         <span>
           <span className="small block text-muted">Pharmacopoeia</span>
-          <span className="block font-medium">{pharmacopoeia}</span>
+          <span className="block font-medium">{gradeOf(product)}</span>
         </span>
       </span>
     </Link>

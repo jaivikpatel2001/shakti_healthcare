@@ -26,7 +26,7 @@ export default function Home() {
             <span className="sm:block">are made of.</span>
           </h1>
           <div className="[--i:1]">
-            <p className="lead max-w-sm text-muted">Steroid and vitamin B12 active ingredients. Made in our own plant, released by our own laboratory.</p>
+            <p className="lead max-w-sm text-muted">Steroids, hormones, vitamins and other active ingredients. Made in our own plant, released by our own laboratory.</p>
             <div className="mt-7 flex flex-wrap gap-2.5 max-sm:*:px-4 max-sm:*:text-[0.9375rem] sm:gap-3">
               <Link href="/products" className="btn btn-primary">
                 See what we make

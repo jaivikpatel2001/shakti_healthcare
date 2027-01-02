@@ -8,10 +8,14 @@ import { Photo } from "@/components/ui/Photo";
 import { useSearchCount } from "@/lib/track";
 import { ProductLabel } from "./ProductLabel";
 
+/** So many products of a group are shown before the visitor asks for the rest. */
+const FIRST = 14;
+
 /** Every product in its group, narrowed by what is typed and by pharmacopoeia. The groups keep their place, so the links above still lead to them. */
 export function Portfolio() {
   const [query, setQuery] = useState("");
   const [standard, setStandard] = useState<Standard | "any">("any");
+  const [open, setOpen] = useState<Family[]>([]);
   const fits = products.filter((product) => matches(product, query) && (standard === "any" || meets(product, standard)));
   const narrowed = fits.length < products.length;
   useSearchCount(query, fits.length);
@@ -70,6 +74,7 @@ export function Portfolio() {
         const { name, text } = families[family];
         const all = inFamily(family).length;
         const found = fits.filter((product) => product.family === family);
+        const whole = narrowed || open.includes(family);
         return (
           <section key={family} id={family} className={`portfolio-${family} ${family === "steroids-under-development" ? "bg-panel" : ""}`}>
             <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-12">
@@ -85,13 +90,20 @@ export function Portfolio() {
                   <p className="mt-4 font-semibold">{found.length === all ? `${all} products` : `${found.length} of ${all} products fit`}</p>
                 </div>
               </div>
-              <ul className={`grid content-start gap-4 lg:col-span-8 ${family === "vitamins" ? "" : "sm:grid-cols-2"}`}>
-                {found.map((product) => (
-                  <li key={product.id} className="*:h-full">
-                    <ProductLabel product={product} />
-                  </li>
-                ))}
-              </ul>
+              <div className="lg:col-span-8">
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {found.map((product, i) => (
+                    <li key={product.id} hidden={!whole && i >= FIRST} className="*:h-full">
+                      <ProductLabel product={product} />
+                    </li>
+                  ))}
+                </ul>
+                {!narrowed && all > FIRST && (
+                  <button type="button" aria-expanded={whole} onClick={() => setOpen(whole ? open.filter((other) => other !== family) : [...open, family])} className="btn btn-line mt-8">
+                    {whole ? "Show fewer" : `Show all ${all}`}
+                  </button>
+                )}
+              </div>
             </div>
           </section>
         );

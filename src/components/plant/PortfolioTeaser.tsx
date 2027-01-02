@@ -5,7 +5,7 @@ import { catalogue } from "@/content/catalogue";
 import { covers } from "@/content/photos";
 import { families, inFamily, type Family } from "@/content/products";
 
-/** The portfolio on the homepage: the real cover of the catalogue, standing, and the three groups in large type. Under a mouse, the pointer becomes a lens on each. */
+/** The portfolio on the homepage: the real cover of the catalogue, standing, and the groups in large type. Under a mouse, the pointer becomes a lens on each. */
 export const PortfolioTeaser = () => (
   <div className="grid items-center gap-x-[clamp(3rem,7vw,8rem)] gap-y-14 lg:grid-cols-12">
     <Link href={catalogue.href} data-cursor="Open" aria-label={`Open the ${catalogue.title.toLowerCase()}`} className="standing-book lg:col-span-5">
@@ -15,7 +15,7 @@ export const PortfolioTeaser = () => (
     </Link>
     <div className="lg:col-span-7">
       <h2 className="title">Explore our product portfolio</h2>
-      <p className="lead mt-6 max-w-xl text-muted">The products we make, and those we are still developing, with CAS numbers and pharmacopoeias. Turn the pages of the catalogue, or search the list.</p>
+      <p className="lead mt-6 max-w-xl text-muted">The products we make, and those we are still developing, with their CAS numbers. Turn the pages of the catalogue, or search the list.</p>
       <ul className="mt-10 border-b border-steel">
         {(Object.keys(families) as Family[]).map((family) => (
           <li key={family}>

@@ -19,9 +19,11 @@ export const menu: NavItem[] = [
     href: "/products",
     children: [
       { label: "All products", href: "/products", note: "Search by name or CAS number" },
-      { label: "Steroids", href: "/products/family/steroids", note: "Corticosteroids and dutasteride" },
+      { label: "Steroids", href: "/products/family/steroids", note: "Corticosteroids and close relatives" },
+      { label: "Hormones", href: "/products/family/hormones", note: "Estrogens, progestogens and androgens" },
+      { label: "Vitamins", href: "/products/family/vitamins", note: "Vitamin B12, and vitamins A to E" },
+      { label: "Other ingredients", href: "/products/family/other-active-ingredients", note: "Against infections, diabetes and more" },
       { label: "Under development", href: "/products/family/steroids-under-development", note: "Steroids we are working on" },
-      { label: "Vitamins", href: "/products/family/vitamins", note: "Five forms of vitamin B12" },
       { label: "Product catalogue", href: "/product-catalogue", note: "Turn the pages, or download the PDF" },
     ],
   },

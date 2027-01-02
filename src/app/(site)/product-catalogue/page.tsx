@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/meta";
 import { isPageEnabled } from "@/lib/pages";
 import { ComingSoon } from "@/sections/ComingSoon";
 
-export const metadata = pageMeta(catalogue.title, "The steroids and vitamin B12 products we make or are developing, with CAS numbers. Turn the pages here, or download the PDF.", catalogue.href);
+export const metadata = pageMeta(catalogue.title, "The steroids, hormones, vitamins and other ingredients we make or are developing, with CAS numbers. Turn the pages here, or download the PDF.", catalogue.href);
 
 export default function ProductCatalogue() {
   if (!isPageEnabled(catalogue.href)) return <ComingSoon name="product catalogue" />;

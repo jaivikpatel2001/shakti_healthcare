@@ -2,12 +2,12 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/common/Logo";
 import { site } from "@/config/site";
-import { catalogue, pageOf } from "@/content/catalogue";
+import { catalogue, pageOf, pages } from "@/content/catalogue";
 import { principles } from "@/content/company";
 import { opening } from "@/content/launch";
-import { photos } from "@/content/photos";
+import { photos, type Photo } from "@/content/photos";
 import { steps } from "@/content/process";
-import { families, inFamily, meets, parentOf, products, standards, type Family, type Product, type Standard } from "@/content/products";
+import { families, gradeOf, inFamily, meets, parentOf, products, standards, type Family, type Product, type Standard } from "@/content/products";
 import { gates } from "@/content/quality";
 import css from "./Sheets.module.css";
 
@@ -16,7 +16,7 @@ const Sheet = ({ page, className = "", children }: { page?: number; className?: 
   <article className={css.sheet} data-theme="light" aria-label={page ? `Page ${page}` : undefined}>
     <div className={`${css.inside} ${className}`}>
       {children}
-      {page && page > 1 && page < 12 && (
+      {page && page > 1 && page < pages.length && (
         <div className={css.foot} data-left={page % 2 ? undefined : ""}>
           <span>{page}</span>
           <span>{`${site.name} ${catalogue.title.toLowerCase()}`}</span>
@@ -37,7 +37,7 @@ export const Cover = ({ heading: Heading = "p", page }: { heading?: "h1" | "p"; 
   <Sheet page={page} className={css.cover}>
     <Logo className={css.logo} />
     <Heading className={css.name}>{catalogue.title}</Heading>
-    <p className={css.under}>Active ingredients from our own reactors: steroids and vitamin B12</p>
+    <p className={css.under}>Active ingredients from our own reactors: steroids, hormones, vitamins and more</p>
     <Picture src={photos.steroids.src} className={css.lens} />
     <p className={css.edition}>{catalogue.edition}</p>
   </Sheet>
@@ -58,14 +58,14 @@ const Table = ({ items }: { items: Product[] }) => (
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {items.map(({ id, name, cas, pharmacopoeia, check }) => (
-          <tr key={id} role="row">
-            <th role="rowheader">{name}</th>
+        {items.map((product) => (
+          <tr key={product.id} role="row">
+            <th role="rowheader">{product.name}</th>
             <td role="cell">
-              {cas}
-              {check && <small> to be confirmed</small>}
+              {product.cas}
+              {product.check && <small> to be confirmed</small>}
             </td>
-            <td role="cell">{pharmacopoeia}</td>
+            <td role="cell">{gradeOf(product)}</td>
           </tr>
         ))}
       </tbody>
@@ -75,9 +75,13 @@ const Table = ({ items }: { items: Product[] }) => (
 );
 
 const steroids = inFamily("steroids");
-const developing = inFamily("steroids-under-development");
+const hormones = inFamily("hormones");
 const vitamins = inFamily("vitamins");
-const third = Math.ceil(steroids.length / 3);
+const others = inFamily("other-active-ingredients");
+const developing = inFamily("steroids-under-development");
+
+/** Part `at` of a list that fills `of` pages. */
+const part = (items: Product[], at: number, of: number) => items.slice(Math.ceil((items.length / of) * (at - 1)), Math.ceil((items.length / of) * at));
 
 /** Molecules the list holds in more than one form: { Betamethasone: ["Dipropionate", ...] }. */
 const forms = Object.entries(Object.groupBy(steroids, parentOf))
@@ -96,7 +100,14 @@ const Rings = () => (
   </svg>
 );
 
-const inside: [string, Family][] = [["Steroids", "steroids"], ["Steroids under development", "steroids-under-development"], ["Vitamins", "vitamins"]];
+/** A page that only carries on with the list of the page before it, with or without a picture above. */
+const More = ({ page, family, items, picture }: { page: number; family: Family; items: Product[]; picture?: Photo }) => (
+  <Sheet page={page} className={css.list}>
+    {picture && <Picture src={picture.src} alt={picture.alt} className={css.band} />}
+    <h2 className={picture ? "sr-only" : css.again}>{families[family].name}, continued</h2>
+    <Table items={items} />
+  </Sheet>
+);
 
 export const Sheets = () => (
   <>
@@ -109,11 +120,11 @@ export const Sheets = () => (
       <p>So when your quality team asks how a material was made, the people who answer are the people who made it.</p>
       <h3>In this catalogue</h3>
       <dl className={css.lines}>
-        {inside.map(([name, family]) => (
+        {(Object.keys(families) as Family[]).map((family) => (
           <div key={family}>
-            <dt>{name}</dt>
+            <dt>{families[family].short}</dt>
             <dd>{count(inFamily(family).length)}</dd>
-            <dd>page {pageOf(name)}</dd>
+            <dd>page {pageOf(families[family].short)}</dd>
           </div>
         ))}
       </dl>
@@ -159,9 +170,9 @@ export const Sheets = () => (
     </Sheet>
 
     <Sheet page={5} className={css.rings4}>
-      <h2>Four rings, {steroids.length + developing.length} products</h2>
+      <h2>Four rings, {steroids.length + hormones.length} products</h2>
       <Rings />
-      <p>Every product on the next four pages is built on one skeleton: three rings of six atoms and one of five. Chemists letter them A to D.</p>
+      <p>Every product on the next eight pages is built on one skeleton: three rings of six atoms and one of five. Chemists letter them A to D.</p>
       <p>What hangs on the rings makes the difference. A fluorine atom can make a steroid act more strongly. An ester such as valerate helps it pass into the skin. A phosphate salt lets it dissolve in water.</p>
       <h3>One molecule, several forms</h3>
       <dl className={css.lines}>
@@ -177,23 +188,46 @@ export const Sheets = () => (
     <Sheet page={6} className={css.list}>
       <header>
         <h2>{families.steroids.name}</h2>
-        <p>{steroids.length} products in our current range, with the pharmacopoeias we list for each.</p>
+        <p>{steroids.length} products in our current range. Where our list names a pharmacopoeia, it stands beside the product.</p>
       </header>
-      <Table items={steroids.slice(0, third)} />
+      <Table items={part(steroids, 1, 4)} />
     </Sheet>
+    <More page={7} family="steroids" items={part(steroids, 2, 4)} picture={photos.powder} />
+    <More page={8} family="steroids" items={part(steroids, 3, 4)} />
+    <More page={9} family="steroids" items={part(steroids, 4, 4)} />
 
-    <Sheet page={7} className={css.list}>
-      <Picture src={photos.powder.src} alt={photos.powder.alt} className={css.band} />
-      <h2 className="sr-only">{families.steroids.name}, continued</h2>
-      <Table items={steroids.slice(third, 2 * third)} />
+    <Sheet page={10} className={css.list}>
+      <header>
+        <h2>{families.hormones.name}</h2>
+        <p>{families.hormones.text}</p>
+      </header>
+      <Table items={part(hormones, 1, 4)} />
     </Sheet>
+    <More page={11} family="hormones" items={part(hormones, 2, 4)} picture={photos.salt} />
+    <More page={12} family="hormones" items={part(hormones, 3, 4)} />
+    <More page={13} family="hormones" items={part(hormones, 4, 4)} />
 
-    <Sheet page={8} className={css.list}>
-      <h2 className={css.again}>{families.steroids.name}, continued</h2>
-      <Table items={steroids.slice(2 * third)} />
+    <Sheet page={14} className={css.list}>
+      <Picture src={photos.cobalamin.src} alt={photos.cobalamin.alt} className={css.band} />
+      <header className={css.below}>
+        <h2>{families.vitamins.name}</h2>
+        <p>{families.vitamins.text}</p>
+      </header>
+      <Table items={vitamins.slice(0, 9)} />
     </Sheet>
+    <More page={15} family="vitamins" items={vitamins.slice(9)} />
 
-    <Sheet page={9} className={`${css.list} ${css.developing}`}>
+    <Sheet page={16} className={css.list}>
+      <Picture src={photos.solution.src} alt={photos.solution.alt} className={css.band} />
+      <header className={css.below}>
+        <h2>{families["other-active-ingredients"].name}</h2>
+        <p>{families["other-active-ingredients"].text}</p>
+      </header>
+      <Table items={part(others, 1, 2)} />
+    </Sheet>
+    <More page={17} family="other-active-ingredients" items={part(others, 2, 2)} picture={photos.autosampler} />
+
+    <Sheet page={18} className={`${css.list} ${css.developing}`}>
       <header>
         <p className={css.tag}>Under development. Not available yet.</p>
         <h2>{families["steroids-under-development"].name}</h2>
@@ -202,16 +236,7 @@ export const Sheets = () => (
       <Table items={developing} />
     </Sheet>
 
-    <Sheet page={10} className={`${css.list} ${css.vitamins}`}>
-      <Picture src={photos.cobalamin.src} alt={photos.cobalamin.alt} className={css.top} />
-      <header>
-        <h2>{families.vitamins.name}</h2>
-        <p>{families.vitamins.text}</p>
-      </header>
-      <Table items={vitamins} />
-    </Sheet>
-
-    <Sheet page={11} className={css.promise}>
+    <Sheet page={19} className={css.promise}>
       <Picture src={photos.drums.src} alt={photos.drums.alt} className={css.side} />
       <h2>What stands behind each drum</h2>
       <dl>
@@ -224,7 +249,7 @@ export const Sheets = () => (
       </dl>
     </Sheet>
 
-    <Sheet page={12} className={`${css.back} on-deep`}>
+    <Sheet page={20} className={`${css.back} on-deep`}>
       <Logo className={css.logo} />
       <h2>Ask about a product</h2>
       <p>Send us the name or the CAS number and the limits you need.</p>

@@ -123,6 +123,9 @@
   max-width: calc(580 * var(--u));
   margin-top: calc(20 * var(--u));
 }
+.about .top {
+  height: calc(360 * var(--u));
+}
 .about > h3 {
   margin: auto 0 calc(12 * var(--u));
 }
@@ -198,9 +201,9 @@
 
 /* 5 */
 .rings {
-  width: calc(560 * var(--u));
+  width: calc(480 * var(--u));
   height: auto;
-  margin: calc(36 * var(--u)) auto calc(40 * var(--u));
+  margin: calc(32 * var(--u)) auto calc(36 * var(--u));
   overflow: visible;
 }
 .rings path {
@@ -233,7 +236,7 @@
   text-align: left;
 }
 
-/* 6 to 10 */
+/* 6 to 18: the products */
 .list header p {
   max-width: calc(520 * var(--u));
   margin-top: calc(16 * var(--u));
@@ -294,6 +297,9 @@
   margin: calc(-64 * var(--u)) calc(-1 * var(--side)) 0;
   border-bottom-left-radius: calc(110 * var(--u));
 }
+.below {
+  margin-top: calc(36 * var(--u));
+}
 .inside .again {
   font-size: calc(30 * var(--u));
 }
@@ -316,11 +322,7 @@
   border-bottom: calc(1.5 * var(--u)) dashed var(--control);
 }
 
-.vitamins .table tbody th {
-  font-size: calc(28 * var(--u));
-}
-
-/* 11 */
+/* 19 */
 .side {
   position: absolute;
   inset: 0 0 0 auto;
@@ -347,7 +349,7 @@
   margin-top: calc(6 * var(--u));
 }
 
-/* 12 */
+/* 20 */
 .back {
   background: var(--floor);
 }
@@ -443,11 +445,17 @@
     margin: calc(-24 * var(--u)) calc(-1 * var(--side)) calc(22 * var(--u));
     border-bottom-right-radius: calc(70 * var(--u));
   }
+  .about .top {
+    height: calc(120 * var(--u));
+  }
   .about > p {
     margin-top: calc(10 * var(--u));
   }
   .about > h3 {
-    margin-bottom: calc(6 * var(--u));
+    margin-bottom: calc(4 * var(--u));
+  }
+  .about .lines > div {
+    padding-block: calc(5.5 * var(--u));
   }
 
   .making ol {
@@ -503,20 +511,22 @@
   }
 
   .rings {
-    width: calc(230 * var(--u));
-    margin-block: calc(16 * var(--u));
+    width: calc(130 * var(--u));
+    margin-block: calc(10 * var(--u)) calc(12 * var(--u));
   }
   .rings4 > p {
-    margin-bottom: calc(8 * var(--u));
+    margin-bottom: calc(6 * var(--u));
+    font-size: calc(13.5 * var(--u));
   }
   .rings4 .lines > div {
-    grid-template-columns: calc(130 * var(--u)) 1fr;
-    padding-block: calc(4 * var(--u));
-    font-size: calc(12.5 * var(--u));
-    line-height: 1.3;
+    grid-template-columns: calc(116 * var(--u)) 1fr;
+    gap: calc(8 * var(--u));
+    padding-block: calc(3 * var(--u));
+    font-size: calc(12 * var(--u));
+    line-height: 1.25;
   }
   .rings4 .lines dt {
-    font-size: calc(14 * var(--u));
+    font-size: calc(13 * var(--u));
   }
 
   .list header p {
@@ -555,6 +565,9 @@
     margin-top: calc(-24 * var(--u));
     border-bottom-left-radius: calc(44 * var(--u));
   }
+  .below {
+    margin-top: calc(10 * var(--u));
+  }
   .inside .again {
     font-size: calc(20 * var(--u));
   }
@@ -569,9 +582,6 @@
   .developing .table tbody tr {
     border-bottom: 0;
     border-top: 1px dashed var(--control);
-  }
-  .vitamins .table tbody th {
-    font-size: calc(19 * var(--u));
   }
 
   .side {

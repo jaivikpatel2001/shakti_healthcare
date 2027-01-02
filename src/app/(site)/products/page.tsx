@@ -10,7 +10,7 @@ import { isPageEnabled } from "@/lib/pages";
 import { JsonLd, productListSchema } from "@/lib/schema";
 import { ComingSoon } from "@/sections/ComingSoon";
 
-const lead = "Steroids and vitamin B12, each with its CAS number and pharmacopoeias. Search the list here, or turn the pages of the catalogue.";
+const lead = "Steroids, hormones, vitamins and other active ingredients, each with its CAS number. Search the list here, or turn the pages of the catalogue.";
 export const metadata = pageMeta("Products we manufacture", lead, "/products");
 
 export default function Products() {

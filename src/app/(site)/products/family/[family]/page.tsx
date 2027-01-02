@@ -29,17 +29,16 @@ export default async function FamilyPage({ params }: Props) {
   if (!(id in families)) notFound();
   if (!isPageEnabled(`/products/family/${id}`)) return <ComingSoon name="product" />;
 
-  const { name, text, heading, decides } = families[id];
+  const { name, short, text, heading, decides } = families[id];
   const others = (Object.keys(families) as Family[]).filter((other) => other !== id);
   const slide = slides[id];
-  const page = pageOf({ steroids: "Steroids", "steroids-under-development": "Steroids under development", vitamins: "Vitamins" }[id]);
   return (
     <>
       <PageHead title={name} lead={text} photo={covers[id]} trail={[{ name: "Products", href: "/products" }]}>
         <Link href="/contact" className="btn btn-primary">
           Ask about a product
         </Link>
-        <Link href={`${catalogue.href}#page-${page}`} className="btn btn-line">
+        <Link href={`${catalogue.href}#page-${pageOf(short)}`} className="btn btn-line">
           Open in the catalogue
         </Link>
       </PageHead>

@@ -2,7 +2,7 @@
 
 Your website is built. So that you can judge it as a whole, we filled every open detail with a made-up one. This document lists each of them, with space for the real one.
 
-77 details and 16 photographs. Prepared on 23 December 2026. A Word copy to type into: [Shakti-Healthcare-client-details.docx](Shakti-Healthcare-client-details.docx).
+78 details and 16 photographs. Prepared on 2 January 2027. A Word copy to type into: [Shakti-Healthcare-client-details.docx](Shakti-Healthcare-client-details.docx).
 
 - Write your answer in the last column, or write "correct" if the sample happens to be right.
 - Write "leave out" if something does not apply. We then remove it from the website.
@@ -26,20 +26,21 @@ Your website is built. So that you can judge it as a whole, we filled every open
 
 ## B. Products
 
-Your list of 46 products is on the website and in the product catalogue, as it is printed. Six CAS numbers differ from PubChem, the public chemical database. They are marked "to be confirmed". Please check these six before the product pages open.
+Both your lists are on the website and in the product catalogue: 129 products in five groups. Two CAS numbers differ from PubChem, the public chemical database. They are marked "to be confirmed". Please check them first.
 
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
-| B1 | CAS number of Clobetasol Propionate | Your list: 21522-46-7. PubChem: 25122-46-7 | |
-| B2 | CAS number of Hydrocortisone Acetate | Your list: 50-03-2. PubChem: 50-03-3 | |
-| B3 | CAS number of Methylprednisolone | Your list: 8343-2. PubChem: 83-43-2 | |
-| B4 | CAS number of Methylprednisolone Acetate | Your list: 561-36-1. PubChem: 53-36-1 | |
-| B5 | CAS number of Fluticasone Propionate | Your list: 80874-14-2. PubChem: 80474-14-2 | |
-| B6 | CAS number of Hydroxocobalamin Sulfate | Your list: 167223-03-02. PubChem: 167223-03-2 | |
-| B7 | What IH means on your list | In-house specification | |
-| B8 | Pack, storage and retest period of each product, if visitors should see them. Use the table below | Not shown | |
-| B9 | Someone technical reads pages 2 to 5 and page 11 of the product catalogue | Written by us | |
-| B10 | A chemist's check of formula and molecular weight on the product pages | Taken from PubChem | |
+| B1 | CAS number of Prednisolone Sodium Succinate | Your list: 2920-86-7. PubChem: 1715-33-9 | |
+| B2 | CAS number of Hydroxocobalamin Sulfate | Your list: 167223-03-02. PubChem: 167223-03-2 | |
+| B3 (first) | What do the ticks on your second list mean? Fifty of its products are ticked. If only those are made by you, we take the others off | Every product of both lists, 129 in all | |
+| B4 | Pharmacopoeia of the products from your second list. Use the table below | "On request" | |
+| B5 | Desonide, Finasteride, Fludrocortisone Acetate and Fluticasone Propionate: under development, or already made? Your two lists differ | Under development | |
+| B6 | CAS numbers that were missing or misprinted on your second list: Progesterone, Oxandrolone, Methenolone Enanthate, Tibolone, Vitamin A Acetate, Vitamin B1 HCl, Vitamin E | 57-83-0, 53-39-4, 303-42-4, 5630-53-5, 127-47-9, 67-03-8, 59-02-9, from PubChem | |
+| B7 | Licences for hormones and controlled substances such as testosterone, nandrolone and oxandrolone, and the countries you may send them to | "Some are controlled substances in certain countries, so an order may need a permit" | |
+| B8 | What IH means on your list | In-house specification | |
+| B9 | Pack, storage and retest period of each product, if visitors should see them. Use the table below | Not shown | |
+| B10 | Someone technical reads pages 2 to 5 and page 19 of the product catalogue, and the page of each product group | Written by us | |
+| B11 | A chemist's check of formula and molecular weight on the product pages | Taken from PubChem | |
 
 The Word copy has a table to fill in: Product, CAS number, Pharmacopoeia, Pack, Storage, retest, Correct?.
 
@@ -64,7 +65,7 @@ The Word copy has a table to fill in: Product, CAS number, Pharmacopoeia, Pack, 
 
 ## D. Certificates and licences
 
-Please fill in what you hold and attach a copy of each paper. The website shows made-up numbers now. We delete every certificate you do not hold. Your product list carries GMP, ISO and WHO signs. The catalogue leaves them out until we have the papers.
+Please fill in what you hold and attach a copy of each paper. The website shows made-up numbers now. We delete every certificate you do not hold. Your first product list carries GMP, ISO and WHO signs, and the second says GMP, GLP and DMF beside the products. Website and catalogue leave them out until we have the papers.
 
 | | Certificate or licence | Number | Issued by | Valid until |
 | --- | --- | --- | --- | --- |

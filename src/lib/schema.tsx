@@ -49,7 +49,7 @@ export const productSchema = ({ id, name, cas, check, formula }: Product) => ({
   about: {
     "@type": "Thing",
     name,
-    identifier: [...(check ? [] : [["CAS", cas]]), ["Molecular formula", formula]].map(([propertyID, value]) => ({ "@type": "PropertyValue", propertyID, value })),
+    identifier: [...(check ? [] : [["CAS", cas]]), ...(formula ? [["Molecular formula", formula]] : [])].map(([propertyID, value]) => ({ "@type": "PropertyValue", propertyID, value })),
   },
 });
 

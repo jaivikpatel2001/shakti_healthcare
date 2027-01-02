@@ -46,4 +46,4 @@ const source = (name: string): string => {
 export const photos = Object.fromEntries(Object.entries(list).map(([name, [id, , alt]]) => [name, { id, alt, src: source(name) }])) as Record<Name, Photo>;
 
 /** One picture for each product family, at the top of its page. */
-export const covers = { steroids: photos.powder, "steroids-under-development": photos.research, vitamins: photos.cobalamin };
+export const covers = { steroids: photos.powder, hormones: photos.salt, vitamins: photos.cobalamin, "other-active-ingredients": photos.solution, "steroids-under-development": photos.research };
