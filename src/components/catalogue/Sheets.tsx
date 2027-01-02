@@ -9,6 +9,7 @@ import { photos, type Photo } from "@/content/photos";
 import { steps } from "@/content/process";
 import { families, gradeOf, inFamily, meets, parentOf, products, standards, type Family, type Product, type Standard } from "@/content/products";
 import { gates } from "@/content/quality";
+import qr from "../../../docs/qr-code/shakti-healthcare-product-list-qr.svg";
 import css from "./Sheets.module.css";
 
 /** A page is an A4 sheet, or a taller one with larger type on a phone. Every size in it follows its width: see Sheets.module.css. */
@@ -267,6 +268,10 @@ export const Sheets = () => (
           </dd>
         </div>
       </dl>
+      <a href="https://shaktihealthcare.com/products#list" className={css.scan}>
+        <Image src={qr} alt="QR code of the product list" />
+        Scan for the latest product list
+      </a>
       <p className={css.small}>We confirm specification, documents and availability in writing for each enquiry. Products under development are listed for information only.</p>
     </Sheet>
   </>

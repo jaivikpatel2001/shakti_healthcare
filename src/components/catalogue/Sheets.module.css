@@ -380,6 +380,18 @@
   letter-spacing: -0.02em;
   color: var(--ink);
 }
+.scan {
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--u));
+  padding-top: calc(24 * var(--u));
+  border-top: 1px solid var(--steel);
+  font-size: calc(23 * var(--u));
+}
+.scan img {
+  width: calc(170 * var(--u));
+  height: auto;
+}
 .back .small {
   margin-top: calc(40 * var(--u));
   font-size: calc(16 * var(--u));
@@ -626,6 +638,14 @@
   }
   .back dd {
     font-size: calc(21 * var(--u));
+  }
+  .scan {
+    gap: calc(14 * var(--u));
+    padding-top: calc(12 * var(--u));
+    font-size: calc(15.5 * var(--u));
+  }
+  .scan img {
+    width: calc(92 * var(--u));
   }
   .back .small {
     margin-top: calc(18 * var(--u));

@@ -55,6 +55,8 @@ The code holds only that address, not the products. Add, change or remove produc
 - Until the real website opens, the code shows the "We are upgrading our website" page.
 - `TEST-staging-only-qr.png` opens the staging website. It is for trying out, never for print.
 - Print it at least 2 cm wide, dark on white, and keep the white border.
+- It is also on the last page of the catalogue and its PDF.
+- Keep the domain `shaktihealthcare.com` renewed and the `products` switch on `true`. Every printed code depends on both.
 
 ## Open it to visitors
 
