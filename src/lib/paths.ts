@@ -6,7 +6,7 @@ export const paths = [
   "/",
   "/manufacturing",
   "/infrastructure",
-  "/products",
+  "/products", // The printed QR code opens /products#list. Never rename it.
   ...Object.keys(families).map((id) => `/products/family/${id}`),
   ...products.map(({ id }) => `/products/${id}`),
   "/product-catalogue",

@@ -22,7 +22,7 @@ export function Portfolio() {
 
   return (
     <>
-      <section className="wrap pb-4 pt-[clamp(3rem,6vw,5rem)]">
+      <section id="list" className="wrap pb-4 pt-[clamp(3rem,6vw,5rem)]">
         <h2 className="sr-only">Find a product</h2>
         <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-[22rem_1fr]">
           <label className="block">

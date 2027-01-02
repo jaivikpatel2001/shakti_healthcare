@@ -44,7 +44,17 @@ What was unclear on the second list, and what the website shows:
 
 The second list also settled five CAS numbers of the first one: Clobetasol Propionate, Fluticasone Propionate, Hydrocortisone Acetate, Methylprednisolone and Methylprednisolone Acetate.
 
-Fifty names on the second list carry a tick. The company has not said what it means: Betamethasone Acetate, Betamethasone Valerate, Betamethasone Dipropionate, Betamethasone Sodium Phosphate, Beclomethasone Dipropionate, Budesonide, Clobetasol Propionate, Clobetasone Butyrate, Dutasteride, Deflazacort, Dexamethasone, Dexamethasone Acetate, Dexamethasone Sodium Phosphate, Finasteride, Fluocinolone Acetonide, Hydrocortisone, Hydrocortisone Acetate, Halobetasol Propionate, Methylprednisolone, Methylprednisolone Acetate, Mometasone Furoate, Prednisolone Acetate, Prednisolone Sodium Phosphate, Triamcinolone, Triamcinolone Acetonide, Methylcobalamin, Eplerenone, Prednisolone, Dydrogesterone, Hydroxyprogesterone Caproate, Medroxyprogesterone Acetate, Mifepristone, Norethisterone, Norethisterone Acetate, Norethisterone Enanthate, Nandrolone, Nandrolone Decanoate, Nandrolone Phenyl Propionate, Testosterone, Testosterone Propionate, Testosterone Cypionate, Testosterone Enanthate, Testosterone Undecanoate, Testosterone Decanoate, Testosterone Tridecanoate, Oxandrolone, Methenolone Enanthate, Tibolone, Spironolactone, Polymyxin B Sulfate.
+Fifty names on the second list carry a tick and three are written in pen. All products are shown, with or without a tick, as decided on 2 January 2027.
+
+## The QR code
+
+The code for brochures, cards and labels is in `docs/qr-code`: the `.svg` for a printer, the `.png` for everything else. It opens `https://shaktihealthcare.com/products#list`, where the phone lands on the search box and the list.
+
+The code holds only that address, not the products. Add, change or remove products as often as you like: the printed code stays right. It stops working only if the address changes, so a test guards it. If the page ever has to move, add a redirect from the old address.
+
+- Until the real website opens, the code shows the "We are upgrading our website" page.
+- `TEST-staging-only-qr.png` opens the staging website. It is for trying out, never for print.
+- Print it at least 2 cm wide, dark on white, and keep the white border.
 
 ## Open it to visitors
 

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { menu } from "../src/config/navigation";
@@ -40,4 +41,9 @@ test("a closed page gives away nothing in its search details", () => {
     if (isPageEnabled(path)) assert.equal(title, "Real title");
     else assert.deepEqual([title, robots], ["Coming soon", { index: false, follow: false }]);
   }
+});
+
+test("the address on the printed QR code stays", () => {
+  assert.ok(paths.includes("/products"));
+  assert.match(readFileSync("src/components/plant/Portfolio.tsx", "utf8"), /id="list"/);
 });
